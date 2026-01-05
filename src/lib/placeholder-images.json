@@ -1,0 +1,112 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A beautiful desert landscape at sunset",
+      "imageUrl": "https://images.unsplash.com/photo-1528470621820-ad2177f438d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkZXNlcnQlMjBzdW5zZXR8ZW58MHx8fHwxNzY3NTYzNDg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "desert sunset"
+    },
+    {
+      "id": "story-1-cover",
+      "description": "A majestic falcon soaring in the sky",
+      "imageUrl": "https://images.unsplash.com/photo-1524398039352-5905418087d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmYWxjb24lMjBza3l8ZW58MHx8fHwxNzY3NjA4ODk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "falcon sky"
+    },
+    {
+      "id": "story-1-page-1",
+      "description": "A small falcon in a desert",
+      "imageUrl": "https://images.unsplash.com/photo-1727713539378-c200dc582016?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx5b3VuZyUyMGZhbGNvbnxlbnwwfHx8fDE3Njc2MDg4OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "young falcon"
+    },
+    {
+      "id": "story-1-page-2",
+      "description": "Sand dunes in the desert",
+      "imageUrl": "https://images.unsplash.com/photo-1601519293208-5644ee3a32f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzYW5kJTIwZHVuZXN8ZW58MHx8fHwxNzY3NTM2MjA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sand dunes"
+    },
+    {
+      "id": "story-2-cover",
+      "description": "A beautiful pearl in an oyster shell",
+      "imageUrl": "https://images.unsplash.com/photo-1714396885814-1fb1ba630d79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZWFybCUyMG95c3RlcnxlbnwwfHx8fDE3Njc2MDg4OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pearl oyster"
+    },
+    {
+      "id": "story-2-page-1",
+      "description": "The calm sea on the coast of Doha",
+      "imageUrl": "https://images.unsplash.com/photo-1457195740896-7f345efef228?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYWxtJTIwc2VhfGVufDB8fHx8MTc2NzYwODg5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calm sea"
+    },
+    {
+      "id": "story-2-page-2",
+      "description": "Underwater scene with coral reefs",
+      "imageUrl": "https://images.unsplash.com/photo-1533713692156-f70938dc0d54?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb3JhbCUyMHJlZWZ8ZW58MHx8fHwxNzY3NjA4ODk1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coral reef"
+    },
+    {
+      "id": "story-3-cover",
+      "description": "An old dhow boat in a harbor",
+      "imageUrl": "https://images.unsplash.com/photo-1689836523627-afb2a5d5cb77?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkaG93JTIwYm9hdHxlbnwwfHx8fDE3Njc2MDg4OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dhow boat"
+    },
+    {
+      "id": "story-3-page-1",
+      "description": "Two curious children looking at a map",
+      "imageUrl": "https://images.unsplash.com/photo-1586986572014-8261434379cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjaGlsZHJlbiUyMG1hcHxlbnwwfHx8fDE3Njc2MDg4OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "children map"
+    },
+    {
+      "id": "story-4-cover",
+      "description": "A bright star in the night sky",
+      "imageUrl": "https://images.unsplash.com/photo-1516571748831-5d81767b788d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxuaWdodCUyMHNreXxlbnwwfHx8fDE3Njc1MDQwNDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "night sky"
+    },
+    {
+      "id": "story-4-page-1",
+      "description": "A small star character with a happy face",
+      "imageUrl": "https://images.unsplash.com/photo-1754570136399-0692a1ac32c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjdXRlJTIwc3RhcnxlbnwwfHx8fDE3Njc2MDg4OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cute star"
+    },
+    {
+      "id": "coloring-1",
+      "description": "A line art drawing of a falcon",
+      "imageUrl": "https://images.unsplash.com/photo-1740967197461-47810eaf87d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYWxjb24lMjBsaW5lYXJ0fGVufDB8fHx8MTc2NzYwODg5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "falcon lineart"
+    },
+    {
+      "id": "coloring-2",
+      "description": "A line art drawing of a dhow boat on the sea",
+      "imageUrl": "https://picsum.photos/seed/c2/600/450",
+      "imageHint": "dhow lineart"
+    },
+    {
+      "id": "coloring-3",
+      "description": "A line art drawing of traditional Islamic patterns",
+      "imageUrl": "https://images.unsplash.com/photo-1592615278448-c3c39a5647b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxpc2xhbWljJTIwcGF0dGVybnxlbnwwfHx8fDE3Njc1MzAwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "islamic pattern"
+    },
+    {
+      "id": "coloring-4",
+      "description": "A line art drawing of a camel in the desert",
+      "imageUrl": "https://images.unsplash.com/photo-1701972599667-6b35401daeb8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYW1lbCUyMGxpbmVhcnR8ZW58MHx8fHwxNzY3NjA4ODk2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "camel lineart"
+    },
+    {
+      "id": "book-1",
+      "description": "Cover of a book titled 'Tales from Qatar'",
+      "imageUrl": "https://images.unsplash.com/photo-1528459105426-b9548367069b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxib29rJTIwY292ZXJ8ZW58MHx8fHwxNzY3NTM1NjI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "book cover"
+    },
+    {
+      "id": "book-2",
+      "description": "Cover of a book titled 'Journey Through Time'",
+      "imageUrl": "https://images.unsplash.com/photo-1711185892188-13f35959d3ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmYW50YXN5JTIwYm9va3xlbnwwfHx8fDE3Njc1MDczMzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fantasy book"
+    },
+    {
+      "id": "book-3",
+      "description": "Cover of a children's book titled 'Colors of Life'",
+      "imageUrl": "https://images.unsplash.com/photo-1631977807492-75bf1dd900b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxraWRzJTIwYm9va3xlbnwwfHx8fDE3Njc2MDg4OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kids book"
+    }
+  ]
+}

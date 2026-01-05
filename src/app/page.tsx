@@ -1,0 +1,102 @@
+
+'use client';
+
+import Link from "next/link";
+import Image from "next/image";
+import { Card, CardContent } from "@/components/ui/card";
+import { BookOpen, Brush, Feather } from "lucide-react";
+import { cn } from "@/lib/utils";
+import React from "react";
+
+const navItems = [
+    { 
+        href: '/stories', 
+        label: 'القصص', 
+        icon: Feather, 
+        cardColor: 'bg-accent/20 hover:bg-accent/30 border-accent/30', 
+        iconColor: 'bg-accent/20 text-accent' 
+    },
+    { 
+        href: '/books', 
+        label: 'كتب', 
+        icon: BookOpen, 
+        cardColor: 'bg-primary/20 hover:bg-primary/30 border-primary/30', 
+        iconColor: 'bg-primary/20 text-primary' 
+    },
+    { 
+        href: '/coloring', 
+        label: 'تلوين', 
+        icon: Brush, 
+        cardColor: 'bg-secondary/20 hover:bg-secondary/30 border-secondary/30', 
+        iconColor: 'bg-secondary/20 text-secondary' 
+    },
+];
+
+export default function Home() {
+  return (
+    <div className="relative min-h-screen">
+      <div className="fixed inset-0 w-full h-screen z-0">
+        <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+        >
+            <source src="/azeez%20v3.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-black/50"></div>
+      </div>
+
+      <main className="relative z-10 p-4 pb-12">
+        <div className="flex justify-start">
+            <header className="flex items-center gap-4">
+                <Link href="/">
+                    <Image
+                        src="/logoAzeez.jpeg"
+                        alt="Balsam Aziz Logo"
+                        width={60}
+                        height={60}
+                        className="rounded-md"
+                        priority
+                    />
+                </Link>
+                <span className="text-xl font-bold text-white font-headline">بصمة عزيز</span>
+            </header>
+        </div>
+
+        <section className="mt-8">
+            <div className="container text-center">
+                <div className="flex flex-col items-center">
+                    <h1 className="text-4xl md:text-6xl font-bold font-headline text-white leading-tight max-w-4xl">
+                        كل سلوكٍ حسن يترك بصمة… وهذه بصمتي
+                    </h1>
+                    <p className="mt-4 text-lg md:text-xl max-w-2xl text-white/80">
+                        مرحباً يا أصدقائي! أنا عبد العزيز سعود الجاسم من قطر وأحب أشارككم قصص مليانة قيم وأخلاق تساعدنا نكون أحسن ونترك بصمة طيبة في حياتنا.
+                    </p>
+                </div>
+                
+                <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    {navItems.map((item) => (
+                    <Link href={item.href} key={item.href} className="block group">
+                        <Card className={cn(
+                        "aspect-square flex items-center justify-center transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl",
+                        "backdrop-blur-lg",
+                        item.cardColor
+                        )}>
+                        <CardContent className="p-6 flex flex-col items-center justify-center gap-6 text-center">
+                            <div className={cn("p-5 rounded-full", item.iconColor)}>
+                                <item.icon className="w-16 h-16 md:w-20 md:h-20" />
+                            </div>
+                            <span className="text-2xl md:text-3xl font-bold font-headline text-white">{item.label}</span>
+                        </CardContent>
+                        </Card>
+                    </Link>
+                    ))}
+                </div>
+            </div>
+        </section>
+      </main>
+    </div>
+  );
+}
