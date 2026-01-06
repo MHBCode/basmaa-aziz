@@ -48,6 +48,7 @@ export default function Home() {
             muted
             playsInline
             className="w-full h-full object-cover"
+            poster="/logoAzeez.jpeg"
         >
             <source src="/azeez%20v3.mp4" type="video/mp4" />
         </video>
