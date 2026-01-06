@@ -74,7 +74,12 @@ function AdminDashboard() {
 export default function AdminPage() {
   const [password, setPassword] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isClient, setIsClient] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleLogin = () => {
     if (password === ADMIN_PASSWORD) {
@@ -95,18 +100,20 @@ export default function AdminPage() {
     <div className="container flex flex-col items-center justify-center min-h-[60vh] text-center py-12">
       <div className="w-full max-w-sm">
         <PageHeader title="صفحة الإدارة" description="الرجاء إدخال كلمة المرور للوصول." />
-        <div className="mt-8 flex flex-col gap-4">
-          <Input 
-            type="password"
-            placeholder="كلمة المرور"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && handleLogin()}
-            className="text-center"
-          />
-          <Button onClick={handleLogin}>دخول</Button>
-          {error && <p className="text-sm font-medium text-destructive">{error}</p>}
-        </div>
+        {isClient && (
+          <div className="mt-8 flex flex-col gap-4">
+            <Input 
+              type="password"
+              placeholder="كلمة المرور"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && handleLogin()}
+              className="text-center"
+            />
+            <Button onClick={handleLogin}>دخول</Button>
+            {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+          </div>
+        )}
       </div>
     </div>
   );
