@@ -3,9 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, Brush, Feather, User } from "lucide-react";
+import { BookOpen, Brush, Feather, User, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import React from "react";
+import React, { useState } from "react";
 
 const navItems = [
     { 
@@ -39,6 +39,8 @@ const navItems = [
 ];
 
 export default function Home() {
+  const [isVideoLoading, setIsVideoLoading] = useState(true);
+
   return (
     <div className="relative min-h-screen flex flex-col">
       <div className="fixed inset-0 w-full h-screen z-0">
@@ -48,64 +50,72 @@ export default function Home() {
             muted
             playsInline
             className="w-full h-full object-cover"
-            poster="/logoAzeez.jpeg"
+            onCanPlay={() => setIsVideoLoading(false)}
         >
             <source src="/azeez%20v3.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/50"></div>
       </div>
 
-      <header className="relative z-10 p-4">
-        <div className="flex justify-start">
-            <div className="flex items-center gap-4">
-                <Link href="/">
-                    <Image
-                        src="/logoAzeez.jpeg"
-                        alt="Balsam Aziz Logo"
-                        width={60}
-                        height={60}
-                        className="rounded-md"
-                        priority
-                    />
-                </Link>
-                <span className="text-xl font-bold text-white font-headline">بصمة عزيز</span>
-            </div>
+       {isVideoLoading && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/30 backdrop-blur-md">
+          <Loader2 className="h-16 w-16 animate-spin text-white" />
         </div>
-      </header>
+      )}
 
-      <main className="relative z-10 flex-grow flex items-center justify-center p-4">
-        <section>
-            <div className="container text-center">
-                <div className="flex flex-col items-center">
-                    <h1 className="text-4xl md:text-6xl font-bold font-headline text-white leading-tight max-w-4xl">
-                        كل سلوكٍ حسن يترك بصمة… وهذه بصمتي
-                    </h1>
-                    <p className="mt-4 text-lg md:text-xl max-w-2xl text-white/80">
-                        مرحباً يا أصدقائي! أنا عبد العزيز سعود الجاسم من قطر وأحب أشارككم قصص مليانة قيم وأخلاق تساعدنا نكون أحسن ونترك بصمة طيبة في حياتنا.
-                    </p>
-                </div>
-                
-                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-                    {navItems.map((item) => (
-                    <Link href={item.href} key={item.href} className="block group">
-                        <Card className={cn(
-                        "aspect-square flex items-center justify-center transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl",
-                        "backdrop-blur-lg",
-                        item.cardColor
-                        )}>
-                        <CardContent className="p-6 flex flex-col items-center justify-center gap-6 text-center">
-                            <div className={cn("p-5 rounded-full", item.iconColor)}>
-                                <item.icon className="w-16 h-16 md:w-20 md:h-20" />
-                            </div>
-                            <span className="text-2xl md:text-3xl font-bold font-headline text-white">{item.label}</span>
-                        </CardContent>
-                        </Card>
+      <div className={cn("relative z-10 transition-opacity duration-500", isVideoLoading ? 'opacity-0' : 'opacity-100')}>
+        <header className="p-4">
+            <div className="flex justify-start">
+                <div className="flex items-center gap-4">
+                    <Link href="/">
+                        <Image
+                            src="/logoAzeez.jpeg"
+                            alt="Balsam Aziz Logo"
+                            width={60}
+                            height={60}
+                            className="rounded-md"
+                            priority
+                        />
                     </Link>
-                    ))}
+                    <span className="text-xl font-bold text-white font-headline">بصمة عزيز</span>
                 </div>
             </div>
-        </section>
-      </main>
+        </header>
+
+        <main className="flex-grow flex items-center justify-center p-4">
+            <section>
+                <div className="container text-center">
+                    <div className="flex flex-col items-center">
+                        <h1 className="text-4xl md:text-6xl font-bold font-headline text-white leading-tight max-w-4xl">
+                            كل سلوكٍ حسن يترك بصمة… وهذه بصمتي
+                        </h1>
+                        <p className="mt-4 text-lg md:text-xl max-w-2xl text-white/80">
+                            مرحباً يا أصدقائي! أنا عبد العزيز سعود الجاسم من قطر وأحب أشارككم قصص مليانة قيم وأخلاق تساعدنا نكون أحسن ونترك بصمة طيبة في حياتنا.
+                        </p>
+                    </div>
+                    
+                    <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+                        {navItems.map((item) => (
+                        <Link href={item.href} key={item.href} className="block group">
+                            <Card className={cn(
+                            "aspect-square flex items-center justify-center transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl",
+                            "backdrop-blur-lg",
+                            item.cardColor
+                            )}>
+                            <CardContent className="p-6 flex flex-col items-center justify-center gap-6 text-center">
+                                <div className={cn("p-5 rounded-full", item.iconColor)}>
+                                    <item.icon className="w-16 h-16 md:w-20 md:h-20" />
+                                </div>
+                                <span className="text-2xl md:text-3xl font-bold font-headline text-white">{item.label}</span>
+                            </CardContent>
+                            </Card>
+                        </Link>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        </main>
+      </div>
     </div>
   );
 }
