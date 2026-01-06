@@ -1,5 +1,4 @@
 
-import { Timestamp } from "firebase/firestore";
 
 export type Story = {
   id: string;
@@ -9,7 +8,6 @@ export type Story = {
     type: 'text' | 'image';
     content: string; 
   }[];
-  createdAt: Timestamp;
 };
 
 export type ColoringPage = {
@@ -17,7 +15,6 @@ export type ColoringPage = {
     title: string;
     imageURL: string;
     pdfURL: string;
-    createdAt: Timestamp;
 };
 
 export type Book = {
@@ -26,7 +23,6 @@ export type Book = {
     description: string;
     coverImageURL: string;
     purchaseURL: string;
-    createdAt: Timestamp;
 };
 
 export type ImagePlaceholder = {
