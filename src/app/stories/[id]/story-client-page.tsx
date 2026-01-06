@@ -5,16 +5,14 @@ import Link from 'next/link';
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, Home } from 'lucide-react';
-import type { Story, ImagePlaceholder } from '@/lib/types';
+import type { Story } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 
 type StoryClientPageProps = {
   story: Story;
-  images: ImagePlaceholder[];
 };
 
-export default function StoryClientPage({ story, images }: StoryClientPageProps) {
-  const coverImage = images.find((p) => p.id === story.coverImageId);
+export default function StoryClientPage({ story }: StoryClientPageProps) {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
@@ -35,14 +33,13 @@ export default function StoryClientPage({ story, images }: StoryClientPageProps)
   return (
     <div className="bg-background overflow-x-hidden">
       <div className="relative h-96">
-        {coverImage && (
+        {story.coverImageURL && (
           <Image
-            src={coverImage.imageUrl}
+            src={story.coverImageURL}
             alt={story.title}
             fill
             className="object-cover"
             sizes="100vw"
-            data-ai-hint={coverImage.imageHint}
             priority
           />
         )}
@@ -71,20 +68,18 @@ export default function StoryClientPage({ story, images }: StoryClientPageProps)
                 <Carousel setApi={setApi} className="w-full" dir="rtl" opts={{ direction: 'rtl' }}>
                   <CarouselContent>
                     {story.pages.map((page, index) => {
-                      const pageImage = page.type === 'image' ? images.find(p => p.id === page.content) : null;
                       return (
                           <CarouselItem key={index}>
                               <div className="prose prose-lg dark:prose-invert max-w-none mx-auto text-foreground/90 font-body leading-relaxed text-lg text-justify flex flex-col items-center justify-center min-h-[300px] text-right gap-4">
                                   {page.type === 'text' && <p>{page.content}</p>}
-                                  {page.type === 'image' && pageImage && (
+                                  {page.type === 'image' && (
                                     <div className='relative w-full aspect-video rounded-lg overflow-hidden shadow-md'>
                                       <Image 
-                                        src={pageImage.imageUrl}
-                                        alt={pageImage.description ?? 'Story image'}
+                                        src={page.content}
+                                        alt={`Image for page ${index + 1}`}
                                         fill
                                         className='object-cover'
                                         sizes='(max-width: 768px) 90vw, 80vw'
-                                        data-ai-hint={pageImage.imageHint}
                                       />
                                     </div>
                                   )}

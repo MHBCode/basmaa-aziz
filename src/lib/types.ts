@@ -1,28 +1,32 @@
 
+import { Timestamp } from "firebase/firestore";
+
 export type Story = {
   id: string;
   title: string;
-  coverImageId: string;
+  coverImageURL: string;
   pages: {
     type: 'text' | 'image';
-    content: string; // content is text or an image ID from placeholder-images
+    content: string; 
   }[];
+  createdAt: Timestamp;
 };
 
 export type ColoringPage = {
     id: string;
     title: string;
-    thumbnailId: string;
-    imageFile: string;
-    pdfFile: string;
+    imageURL: string;
+    pdfURL: string;
+    createdAt: Timestamp;
 };
 
 export type Book = {
     id: string;
     title: string;
     description: string;
-    coverImageId: string;
-    purchaseUrl: string;
+    coverImageURL: string;
+    purchaseURL: string;
+    createdAt: Timestamp;
 };
 
 export type ImagePlaceholder = {
@@ -38,5 +42,5 @@ export type Comment = {
   name: string;
   message: string;
   status: 'pending' | 'approved';
-  createdAt: any; // Date object or string
+  createdAt: any; 
 }

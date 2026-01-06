@@ -7,11 +7,11 @@ import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { ExternalLink, Home } from "lucide-react";
-import type { Book, ImagePlaceholder } from "@/lib/types";
+import type { Book } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
-import { books as allBooks } from '@/lib/data';
-import { images as allImages } from '@/lib/placeholder-images';
-import { useEffect, useState } from "react";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection, query, orderBy } from 'firebase/firestore';
+
 
 function BookCardSkeleton() {
     return (
@@ -30,15 +30,9 @@ function BookCardSkeleton() {
 }
 
 export default function BooksPage() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [books, setBooks] = useState<Book[]>([]);
-  const [images, setImages] = useState<ImagePlaceholder[]>([]);
-
-  useEffect(() => {
-    setBooks(allBooks);
-    setImages(allImages);
-    setIsLoading(false);
-  }, []);
+  const firestore = useFirestore();
+  const booksCollection = useMemoFirebase(() => query(collection(firestore, 'book_references'), orderBy('createdAt', 'desc')), [firestore]);
+  const { data: books, isLoading, error } = useCollection<Book>(booksCollection);
 
   return (
     <div className="container py-12 md:py-16">
@@ -54,25 +48,24 @@ export default function BooksPage() {
         title="مكتبة المؤلف"
         description="تصفح مجموعة الكتب المنشورة لعبد العزيز الجاسم. كل كتاب يأخذك في رحلة فريدة."
       />
+      {error && <p className="mt-8 text-center text-destructive">حدث خطأ أثناء تحميل الكتب: {error.message}</p>}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-12">
         {isLoading ? (
             Array.from({ length: 3 }).map((_, i) => <BookCardSkeleton key={i} />)
         ) : (
-            books.map((book) => {
-            const bookImage = images.find(p => p.id === book.coverImageId);
+            books?.map((book) => {
             return (
                 <Card key={book.id} className="flex flex-col group bg-card">
-                <a href={book.purchaseUrl} target="_blank" rel="noopener noreferrer" className="flex flex-col h-full">
+                <a href={book.purchaseURL} target="_blank" rel="noopener noreferrer" className="flex flex-col h-full">
                     <CardContent className="p-6 flex-grow flex flex-col items-center text-center gap-4">
-                    {bookImage && (
+                    {book.coverImageURL && (
                         <div className="relative w-48 h-72 shadow-lg rounded-lg overflow-hidden transition-transform duration-300 group-hover:-translate-y-2 group-hover:shadow-xl">
                         <Image
-                            src={bookImage.imageUrl}
+                            src={book.coverImageURL}
                             alt={book.title}
                             fill
                             className="object-cover"
                             sizes="192px"
-                            data-ai-hint={bookImage.imageHint}
                         />
                         </div>
                     )}
@@ -89,6 +82,9 @@ export default function BooksPage() {
                 </Card>
             );
             })
+        )}
+         {!isLoading && books?.length === 0 && (
+            <p className="col-span-full text-center text-muted-foreground mt-8">لم يتم العثور على كتب. قم بإضافة بعض الكتب من لوحة التحكم.</p>
         )}
       </div>
     </div>
