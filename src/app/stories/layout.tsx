@@ -1,8 +1,9 @@
+import { ContentLayout } from "@/components/layout/content-layout";
 
-export default function ContentLayout({
+export default function StoriesLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return <ContentLayout>{children}</ContentLayout>;
 }
