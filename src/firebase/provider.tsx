@@ -4,24 +4,15 @@
 import {
   createContext,
   useContext,
-  useState,
   useMemo,
   type PropsWithChildren,
-  type Dispatch,
-  type SetStateAction,
 } from 'react';
 import type { FirebaseApp } from 'firebase/app';
 import type { Auth } from 'firebase/auth';
 import type { Firestore } from 'firebase/firestore';
-import type { FirebaseServices } from '@/firebase';
+import { initializeFirebase, type FirebaseServices } from '@/firebase';
 
-
-type FirebaseContextValue = {
-  app: FirebaseApp | null;
-  auth: Auth | null;
-  firestore: Firestore | null;
-  setFirebase: Dispatch<SetStateAction<FirebaseServices>>;
-};
+type FirebaseContextValue = FirebaseServices;
 
 const FirebaseContext = createContext<FirebaseContextValue | undefined>(
   undefined
@@ -30,15 +21,17 @@ const FirebaseContext = createContext<FirebaseContextValue | undefined>(
 export function FirebaseProvider({
   children,
 }: PropsWithChildren) {
-  const [firebase, setFirebase] = useState<FirebaseServices>({ app: null, auth: null, firestore: null });
-  
-  const memoizedValue = useMemo(() => ({
-    ...firebase,
-    setFirebase,
-  }), [firebase]);
+  const firebaseServices = useMemo(() => {
+    // We only want to initialize Firebase on the client.
+    // We can use the presence of the `window` object to detect this.
+    if (typeof window !== 'undefined') {
+      return initializeFirebase();
+    }
+    return { app: null, auth: null, firestore: null };
+  }, []);
 
   return (
-    <FirebaseContext.Provider value={memoizedValue}>
+    <FirebaseContext.Provider value={firebaseServices}>
       {children}
     </FirebaseContext.Provider>
   );

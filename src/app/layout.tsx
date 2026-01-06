@@ -3,7 +3,6 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseProvider } from '@/firebase/provider';
-import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
   title: 'موقع عبد العزيز الجاسم',
@@ -24,9 +23,7 @@ export default function RootLayout({
       </head>
       <body className="font-body bg-background text-foreground antialiased">
         <FirebaseProvider>
-          <FirebaseClientProvider>
-            {children}
-          </FirebaseClientProvider>
+          {children}
         </FirebaseProvider>
         <Toaster />
       </body>
