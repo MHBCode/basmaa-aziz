@@ -72,7 +72,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="relative z-10 flex-grow flex items-center justify-center p-4 pb-12">
+      <main className="relative z-10 flex-grow flex items-center justify-center p-4">
         <section>
             <div className="container text-center">
                 <div className="flex flex-col items-center">
