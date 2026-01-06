@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Represents a user's profile information.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL of the user's profile picture."
+        }
+      },
+      "required": ["displayName", "email"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment left by a friend.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the person leaving the comment."
+        },
+        "message": {
+          "type": "string",
+          "description": "The content of the comment."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the comment (e.g., pending, approved).",
+          "enum": ["pending", "approved"]
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The timestamp when the comment was created."
+        }
+      },
+      "required": ["name", "message", "status", "createdAt"]
+    },
+    "Image": {
+        "title": "Image",
+        "description": "Represents an image with its metadata.",
+        "type": "object",
+        "properties": {
+            "id": {
+                "type": "string"
+            },
+            "description": {
+                "type": "string"
+            },
+            "imageUrl": {
+                "type": "string",
+                "format": "uri"
+            },
+            "imageHint": {
+                "type": "string"
+            }
+        },
+        "required": ["id", "imageUrl"]
+    },
+    "Story": {
+        "title": "Story",
+        "description": "Represents a story with its pages.",
+        "type": "object",
+        "properties": {
+            "id": { "type": "string" },
+            "title": { "type": "string" },
+            "coverImageId": { "type": "string" },
+            "pages": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "type": { "type": "string", "enum": ["text", "image"] },
+                        "content": { "type": "string" }
+                    },
+                    "required": ["type", "content"]
+                }
+            }
+        },
+        "required": ["id", "title", "coverImageId", "pages"]
+    },
+    "Book": {
+        "title": "Book",
+        "description": "Represents a book with its details.",
+        "type": "object",
+        "properties": {
+            "id": { "type": "string" },
+            "title": { "type": "string" },
+            "description": { "type": "string" },
+            "coverImageId": { "type": "string" },
+            "purchaseUrl": { "type": "string", "format": "uri" }
+        },
+        "required": ["id", "title", "description", "coverImageId"]
+    },
+    "ColoringPage": {
+        "title": "Coloring Page",
+        "description": "Represents a coloring page with download links.",
+        "type": "object",
+        "properties": {
+            "id": { "type": "string" },
+            "title": { "type": "string" },
+            "thumbnailId": { "type": "string" },
+            "imageFile": { "type": "string" },
+            "pdfFile": { "type": "string" }
+        },
+        "required": ["id", "title", "thumbnailId", "imageFile", "pdfFile"]
+    }
+  },
+  "auth": {
+    "providers": ["anonymous"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores public profiles for users."
+    },
+    "/comments/{commentId}": {
+        "schema": { "$ref": "#/entities/Comment" },
+        "description": "Stores comments from friends, pending approval."
+    },
+    "/images/{imageId}": {
+        "schema": { "$ref": "#/entities/Image" },
+        "description": "Stores image metadata used across the site."
+    },
+    "/stories/{storyId}": {
+        "schema": { "$ref": "#/entities/Story" },
+        "description": "Stores story content, including pages."
+    },
+    "/books/{bookId}": {
+        "schema": { "$ref": "#/entities/Book" },
+        "description": "Stores book information and purchase links."
+    },
+    "/coloringPages/{coloringPageId}": {
+        "schema": { "$ref": "#/entities/ColoringPage" },
+        "description": "Stores coloring page details and download files."
+    }
+  }
+}
