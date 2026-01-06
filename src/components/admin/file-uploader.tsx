@@ -1,48 +1,40 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 import { useFirebaseApp } from '@/firebase';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
-import { UploadCloud, CheckCircle, File as FileIcon } from 'lucide-react';
+import { UploadCloud, CheckCircle } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
 
 type FileUploaderProps = {
   onUpload: (url: string) => void;
   fileType: 'image' | 'application/pdf';
   currentValue?: string;
+  onValidationChange: (isValid: boolean) => void;
 };
 
-export function FileUploader({ onUpload, fileType, currentValue }: FileUploaderProps) {
-  const [file, setFile] = useState<File | null>(null);
+export function FileUploader({ onUpload, fileType, currentValue, onValidationChange }: FileUploaderProps) {
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [uploadedUrl, setUploadedUrl] = useState<string | null>(currentValue || null);
 
   useEffect(() => {
     setUploadedUrl(currentValue || null);
-  }, [currentValue]);
-
+    onValidationChange(!!currentValue);
+  }, [currentValue, onValidationChange]);
 
   const firebaseApp = useFirebaseApp();
   const storage = getStorage(firebaseApp);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const selectedFile = e.target.files[0];
-      setFile(selectedFile);
-      setUploadedUrl(null); // Reset when a new file is selected
-      handleUpload(selectedFile); // Automatically start upload
-    }
-  };
-
-  const handleUpload = async (fileToUpload: File) => {
+  const handleUpload = useCallback(async (fileToUpload: File) => {
     if (!fileToUpload) return;
 
     setUploading(true);
     setProgress(0);
+    onValidationChange(false);
 
     const storageRef = ref(storage, `uploads/${Date.now()}-${fileToUpload.name}`);
     const uploadTask = uploadBytesResumable(storageRef, fileToUpload);
@@ -50,11 +42,12 @@ export function FileUploader({ onUpload, fileType, currentValue }: FileUploaderP
     uploadTask.on(
       'state_changed',
       (snapshot) => {
-        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-        setProgress(progress);
+        const currentProgress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        setProgress(currentProgress);
       },
       (error) => {
         setUploading(false);
+        onValidationChange(false);
         toast({
             variant: "destructive",
             title: "فشل الرفع",
@@ -66,7 +59,7 @@ export function FileUploader({ onUpload, fileType, currentValue }: FileUploaderP
           onUpload(downloadURL);
           setUploadedUrl(downloadURL);
           setUploading(false);
-          setFile(null);
+          onValidationChange(true);
            toast({
             title: "اكتمل الرفع",
             description: "تم رفع الملف بنجاح.",
@@ -74,9 +67,24 @@ export function FileUploader({ onUpload, fileType, currentValue }: FileUploaderP
         });
       }
     );
+  }, [firebaseApp, onUpload, onValidationChange, storage]);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const selectedFile = e.target.files[0];
+      setUploadedUrl(null); // Reset
+      handleUpload(selectedFile); // Automatically start upload
+    }
   };
   
   const fileInputId = `file-upload-${Math.random()}`;
+
+  const resetState = () => {
+    setUploadedUrl(null);
+    onUpload('');
+    onValidationChange(false);
+    setProgress(0);
+  };
 
   if (uploading) {
     return (
@@ -94,11 +102,7 @@ export function FileUploader({ onUpload, fileType, currentValue }: FileUploaderP
                 <CheckCircle className="h-5 w-5" />
                 <span className="font-medium">تم رفع الملف</span>
             </div>
-            <Button variant="outline" size="sm" onClick={() => {
-                setUploadedUrl(null);
-                setFile(null);
-                // Optionally trigger form state reset if needed, but the form already holds the value
-            }}>
+            <Button variant="outline" size="sm" onClick={resetState}>
                 تغيير الملف
             </Button>
         </div>
