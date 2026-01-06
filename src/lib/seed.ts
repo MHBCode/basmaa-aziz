@@ -1,8 +1,6 @@
-
 'use client';
 import { initializeFirebase } from '@/firebase';
-import { collection, writeBatch, doc, getFirestore } from 'firebase/firestore';
-import images from './placeholder-images.json';
+import { writeBatch, doc } from 'firebase/firestore';
 
 const stories = [
     {
@@ -101,6 +99,7 @@ const coloringPages = [
 ];
 
 export async function seedDatabase() {
+    const images = (await import('./placeholder-images.json')).default;
     const { firestore } = initializeFirebase();
     if (!firestore) {
         throw new Error("Firestore is not initialized.");
