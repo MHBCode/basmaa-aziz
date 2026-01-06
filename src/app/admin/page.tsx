@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/page-header';
-import { seedDatabase } from '@/lib/seed';
 import { useToast } from '@/hooks/use-toast';
 
 const ADMIN_PASSWORD = 'aziz'; // A simple password for now
@@ -16,41 +15,13 @@ function AdminDashboard() {
   const { data: stories, loading: storiesLoading } = useCollection<Story>('stories');
   const { data: books, loading: booksLoading } = useCollection<Book>('books');
   const { data: coloringPages, loading: coloringPagesLoading } = useCollection<ColoringPage>('coloringPages');
-  const [isSeeding, setIsSeeding] = useState(false);
-  const { toast } = useToast();
-
+  
   const isLoading = storiesLoading || booksLoading || coloringPagesLoading;
-  const hasContent = stories.length > 0 || books.length > 0 || coloringPages.length > 0;
-
-  const handleSeed = async () => {
-    setIsSeeding(true);
-    try {
-      await seedDatabase();
-      toast({
-        title: 'Database Seeded!',
-        description: 'Your content has been loaded into the database.',
-      });
-    } catch (error) {
-      console.error(error);
-      toast({
-        variant: 'destructive',
-        title: 'Uh oh! Something went wrong.',
-        description: 'Could not seed the database. Check the console for errors.',
-      });
-    } finally {
-      setIsSeeding(false);
-    }
-  };
 
   return (
     <div className="container py-12 md:py-16">
       <div className="flex items-center justify-between">
         <PageHeader title="لوحة التحكم" description="إدارة محتوى الموقع من هنا." />
-        {!isLoading && !hasContent && (
-            <Button onClick={handleSeed} disabled={isSeeding}>
-                {isSeeding ? 'جاري التحميل...' : 'تحميل المحتوى المبدئي'}
-            </Button>
-        )}
       </div>
 
 
