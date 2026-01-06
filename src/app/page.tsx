@@ -26,7 +26,8 @@ const navItems = [
         href: '/coloring', 
         label: 'تلوين', 
         icon: Brush, 
-        cardColor: 'bg-secondary/20 hover:bg-secondary/30 border-secondary/30', ainColor: 'bg-secondary/20 text-secondary' 
+        cardColor: 'bg-secondary/20 hover:bg-secondary/30 border-secondary/30', 
+        iconColor: 'bg-secondary/20 text-secondary' 
     },
     {
         href: '/about',
