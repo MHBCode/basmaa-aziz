@@ -17,9 +17,9 @@ export function FirebaseClientProvider({
   const serverFirebase = useFirebase();
   const [clientFirebase, setClientFirebase] = useState<
     | {
-        app: FirebaseApp;
-        auth: Auth;
-        firestore: Firestore;
+        app: FirebaseApp | null;
+        auth: Auth | null;
+        firestore: Firestore | null;
       }
     | undefined
   >(undefined);

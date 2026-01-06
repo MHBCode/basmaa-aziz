@@ -10,9 +10,9 @@ export * from './firestore/use-collection';
 export * from './firestore/use-doc';
 
 type FirebaseServices = {
-  app: FirebaseApp;
-  auth: Auth;
-  firestore: Firestore;
+  app: FirebaseApp | null;
+  auth: Auth | null;
+  firestore: Firestore | null;
 };
 
 // We want to initialize Firebase services once and make them available to the
@@ -26,9 +26,13 @@ export function initializeFirebase(): FirebaseServices {
     return services;
   }
 
-  const auth = getAuth(app);
-  const firestore = getFirestore(app);
+  if (app) {
+    const auth = getAuth(app);
+    const firestore = getFirestore(app);
+    services = { app, auth, firestore };
+  } else {
+    services = { app: null, auth: null, firestore: null };
+  }
 
-  services = { app, auth, firestore };
   return services;
 }
