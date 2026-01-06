@@ -30,6 +30,7 @@ export type ImagePlaceholder = {
   description?: string;
   imageUrl: string;
   imageHint?: string;
+  title?: string;
 };
 
 export type Comment = {
@@ -37,5 +38,5 @@ export type Comment = {
   name: string;
   message: string;
   status: 'pending' | 'approved';
-  createdAt: any; // Firestore Timestamp
+  createdAt: any; // Date object or string
 }

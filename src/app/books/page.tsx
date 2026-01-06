@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from "next/image";
@@ -6,9 +7,11 @@ import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { ExternalLink, Home } from "lucide-react";
-import { useCollection } from "@/firebase";
 import type { Book, ImagePlaceholder } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
+import { books as allBooks } from '@/lib/data';
+import { images as allImages } from '@/lib/placeholder-images';
+import { useEffect, useState } from "react";
 
 function BookCardSkeleton() {
     return (
@@ -26,12 +29,16 @@ function BookCardSkeleton() {
     );
 }
 
-
 export default function BooksPage() {
-  const { data: books, loading: booksLoading } = useCollection<Book>('books');
-  const { data: images, loading: imagesLoading } = useCollection<ImagePlaceholder>('images');
+  const [isLoading, setIsLoading] = useState(true);
+  const [books, setBooks] = useState<Book[]>([]);
+  const [images, setImages] = useState<ImagePlaceholder[]>([]);
 
-  const isLoading = booksLoading || imagesLoading;
+  useEffect(() => {
+    setBooks(allBooks);
+    setImages(allImages);
+    setIsLoading(false);
+  }, []);
 
   return (
     <div className="container py-12 md:py-16">

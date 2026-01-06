@@ -1,8 +1,9 @@
+
 import { notFound } from 'next/navigation';
 import StoryClientPage from './story-client-page';
-import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
-import { initializeFirebase } from '@/firebase';
 import type { Story, ImagePlaceholder } from '@/lib/types';
+import { stories as allStories } from '@/lib/data';
+import { images as allImages } from '@/lib/placeholder-images';
 
 type StoryPageProps = {
   params: {
@@ -10,26 +11,14 @@ type StoryPageProps = {
   };
 };
 
-// This function is needed to get the Firestore instance.
-const { firestore } = initializeFirebase();
-
-async function getStory(id: string) {
-    if (!firestore) return null;
-    const storyRef = doc(firestore, 'stories', id);
-    const storySnap = await getDoc(storyRef);
-    if (!storySnap.exists()) {
-        return null;
-    }
-    return { id: storySnap.id, ...storySnap.data() } as Story;
+async function getStory(id: string): Promise<Story | null> {
+    const story = allStories.find((s) => s.id === id);
+    return story || null;
 }
 
-async function getImages() {
-    if (!firestore) return [];
-    const imagesRef = collection(firestore, 'images');
-    const imagesSnap = await getDocs(imagesRef);
-    return imagesSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as ImagePlaceholder[];
+async function getImages(): Promise<ImagePlaceholder[]> {
+    return allImages;
 }
-
 
 export default async function StoryPage({ params }: StoryPageProps) {
   const story = await getStory(params.id);
@@ -44,10 +33,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
 
 // Generate static paths for each story
 export async function generateStaticParams() {
-    if (!firestore) return [];
-    const storiesRef = collection(firestore, 'stories');
-    const storiesSnap = await getDocs(storiesRef);
-    return storiesSnap.docs.map((doc) => ({
-        id: doc.id,
+    return allStories.map((story) => ({
+        id: story.id,
     }));
 }

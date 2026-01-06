@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from "next/image";
@@ -6,10 +7,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Home } from "lucide-react";
-import { useCollection } from "@/firebase";
-import type { Story } from "@/lib/types";
-import type { ImagePlaceholder } from "@/lib/types";
+import type { Story, ImagePlaceholder } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
+import { stories as allStories } from '@/lib/data';
+import { images as allImages } from '@/lib/placeholder-images';
+import { useEffect, useState } from "react";
 
 function StoryCardSkeleton() {
     return (
@@ -27,10 +29,15 @@ function StoryCardSkeleton() {
 }
 
 export default function StoriesPage() {
-  const { data: stories, loading: storiesLoading } = useCollection<Story>('stories');
-  const { data: images, loading: imagesLoading } = useCollection<ImagePlaceholder>('images');
+    const [isLoading, setIsLoading] = useState(true);
+    const [stories, setStories] = useState<Story[]>([]);
+    const [images, setImages] = useState<ImagePlaceholder[]>([]);
 
-  const isLoading = storiesLoading || imagesLoading;
+    useEffect(() => {
+        setStories(allStories);
+        setImages(allImages);
+        setIsLoading(false);
+    }, []);
 
   return (
     <div className="container py-12 md:py-16">

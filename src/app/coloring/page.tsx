@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from "next/image";
@@ -6,9 +7,11 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { Download, Home, Image as ImageIcon } from "lucide-react";
-import { useCollection } from "@/firebase";
 import type { ColoringPage as ColoringPageType, ImagePlaceholder } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
+import { coloringPages as allColoringPages } from '@/lib/data';
+import { images as allImages } from '@/lib/placeholder-images';
+import { useState, useEffect } from "react";
 
 function ColoringCardSkeleton() {
     return (
@@ -30,10 +33,15 @@ function ColoringCardSkeleton() {
 }
 
 export default function ColoringPage() {
-  const { data: coloringPages, loading: pagesLoading } = useCollection<ColoringPageType>('coloringPages');
-  const { data: images, loading: imagesLoading } = useCollection<ImagePlaceholder>('images');
+    const [isLoading, setIsLoading] = useState(true);
+    const [coloringPages, setColoringPages] = useState<ColoringPageType[]>([]);
+    const [images, setImages] = useState<ImagePlaceholder[]>([]);
   
-  const isLoading = pagesLoading || imagesLoading;
+    useEffect(() => {
+        setColoringPages(allColoringPages);
+        setImages(allImages);
+        setIsLoading(false);
+    }, []);
 
   return (
     <div className="container py-12 md:py-16">
