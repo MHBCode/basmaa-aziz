@@ -1,150 +1,231 @@
 {
   "entities": {
-    "UserProfile": {
-      "title": "User Profile",
-      "description": "Represents a user's profile information.",
-      "type": "object",
-      "properties": {
-        "displayName": {
-          "type": "string",
-          "description": "The user's display name."
-        },
-        "email": {
-          "type": "string",
-          "format": "email",
-          "description": "The user's email address."
-        },
-        "photoURL": {
-          "type": "string",
-          "format": "uri",
-          "description": "URL of the user's profile picture."
-        }
-      },
-      "required": ["displayName", "email"]
-    },
-    "Comment": {
-      "title": "Comment",
-      "description": "A comment left by a friend.",
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "The name of the person leaving the comment."
-        },
-        "message": {
-          "type": "string",
-          "description": "The content of the comment."
-        },
-        "status": {
-          "type": "string",
-          "description": "The status of the comment (e.g., pending, approved).",
-          "enum": ["pending", "approved"]
-        },
-        "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "The timestamp when the comment was created."
-        }
-      },
-      "required": ["name", "message", "status", "createdAt"]
-    },
-    "Image": {
-        "title": "Image",
-        "description": "Represents an image with its metadata.",
-        "type": "object",
-        "properties": {
-            "id": {
-                "type": "string"
-            },
-            "description": {
-                "type": "string"
-            },
-            "imageUrl": {
-                "type": "string",
-                "format": "uri"
-            },
-            "imageHint": {
-                "type": "string"
-            }
-        },
-        "required": ["id", "imageUrl"]
-    },
     "Story": {
-        "title": "Story",
-        "description": "Represents a story with its pages.",
-        "type": "object",
-        "properties": {
-            "id": { "type": "string" },
-            "title": { "type": "string" },
-            "coverImageId": { "type": "string" },
-            "pages": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "type": { "type": "string", "enum": ["text", "image"] },
-                        "content": { "type": "string" }
-                    },
-                    "required": ["type", "content"]
-                }
-            }
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Story",
+      "type": "object",
+      "description": "Represents a story with multiple pages and associated content.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Story entity."
         },
-        "required": ["id", "title", "coverImageId", "pages"]
+        "title": {
+          "type": "string",
+          "description": "The title of the story."
+        },
+        "coverImageURL": {
+          "type": "string",
+          "description": "URL of the story's cover image."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief summary or description of the story."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "coverImageURL"
+      ]
     },
-    "Book": {
-        "title": "Book",
-        "description": "Represents a book with its details.",
-        "type": "object",
-        "properties": {
-            "id": { "type": "string" },
-            "title": { "type": "string" },
-            "description": { "type": "string" },
-            "coverImageId": { "type": "string" },
-            "purchaseUrl": { "type": "string", "format": "uri" }
+    "StoryPage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "StoryPage",
+      "type": "object",
+      "description": "Represents a single page within a story.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the StoryPage entity."
         },
-        "required": ["id", "title", "description", "coverImageId"]
+        "storyId": {
+          "type": "string",
+          "description": "Reference to Story. (Relationship: Story 1:N StoryPage)"
+        },
+        "pageNumber": {
+          "type": "number",
+          "description": "The page number within the story (e.g., 1, 2, 3)."
+        },
+        "imageURL": {
+          "type": "string",
+          "description": "URL of the image for this page."
+        },
+        "textContent": {
+          "type": "string",
+          "description": "Text content for the page (optional)."
+        }
+      },
+      "required": [
+        "id",
+        "storyId",
+        "pageNumber",
+        "imageURL"
+      ]
     },
     "ColoringPage": {
-        "title": "Coloring Page",
-        "description": "Represents a coloring page with download links.",
-        "type": "object",
-        "properties": {
-            "id": { "type": "string" },
-            "title": { "type": "string" },
-            "thumbnailId": { "type": "string" },
-            "imageFile": { "type": "string" },
-            "pdfFile": { "type": "string" }
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ColoringPage",
+      "type": "object",
+      "description": "Represents a coloring page available for download.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ColoringPage entity."
         },
-        "required": ["id", "title", "thumbnailId", "imageFile", "pdfFile"]
+        "title": {
+          "type": "string",
+          "description": "The title of the coloring page."
+        },
+        "pdfURL": {
+          "type": "string",
+          "description": "URL of the PDF file for the coloring page."
+        },
+        "imageURL": {
+          "type": "string",
+          "description": "URL of the preview image for the coloring page."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "pdfURL",
+        "imageURL"
+      ]
+    },
+    "BookReference": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BookReference",
+      "type": "object",
+      "description": "Represents a book reference with an image and purchase link.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the BookReference entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the book."
+        },
+        "author": {
+          "type": "string",
+          "description": "The author of the book."
+        },
+        "imageURL": {
+          "type": "string",
+          "description": "URL of the book's cover image."
+        },
+        "purchaseURL": {
+          "type": "string",
+          "description": "URL to purchase or learn more about the book."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the book."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "author",
+        "imageURL",
+        "purchaseURL"
+      ]
     }
   },
   "auth": {
-    "providers": ["anonymous"]
+    "providers": [
+      "password",
+      "anonymous"
+    ]
   },
   "firestore": {
-    "/users/{userId}": {
-      "schema": { "$ref": "#/entities/UserProfile" },
-      "description": "Stores public profiles for users."
-    },
-    "/comments/{commentId}": {
-        "schema": { "$ref": "#/entities/Comment" },
-        "description": "Stores comments from friends, pending approval."
-    },
-    "/images/{imageId}": {
-        "schema": { "$ref": "#/entities/Image" },
-        "description": "Stores image metadata used across the site."
-    },
-    "/stories/{storyId}": {
-        "schema": { "$ref": "#/entities/Story" },
-        "description": "Stores story content, including pages."
-    },
-    "/books/{bookId}": {
-        "schema": { "$ref": "#/entities/Book" },
-        "description": "Stores book information and purchase links."
-    },
-    "/coloringPages/{coloringPageId}": {
-        "schema": { "$ref": "#/entities/ColoringPage" },
-        "description": "Stores coloring page details and download files."
-    }
+    "structure": [
+      {
+        "path": "/stories/{storyId}",
+        "definition": {
+          "entityName": "Story",
+          "schema": {
+            "$ref": "#/backend/entities/Story"
+          },
+          "description": "Stores story metadata. Allows admins to create, update, and delete story documents.",
+          "params": [
+            {
+              "name": "storyId",
+              "description": "Unique identifier for the story."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/stories/{storyId}/pages/{pageId}",
+        "definition": {
+          "entityName": "StoryPage",
+          "schema": {
+            "$ref": "#/backend/entities/StoryPage"
+          },
+          "description": "Stores individual pages for a story.  Allows admins to create, update, and delete story page documents.",
+          "params": [
+            {
+              "name": "storyId",
+              "description": "Unique identifier for the story."
+            },
+            {
+              "name": "pageId",
+              "description": "Unique identifier for the story page."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/coloring_pages/{coloringPageId}",
+        "definition": {
+          "entityName": "ColoringPage",
+          "schema": {
+            "$ref": "#/backend/entities/ColoringPage"
+          },
+          "description": "Stores coloring page metadata. Allows admins to create, update, and delete coloring page documents.",
+          "params": [
+            {
+              "name": "coloringPageId",
+              "description": "Unique identifier for the coloring page."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/book_references/{bookReferenceId}",
+        "definition": {
+          "entityName": "BookReference",
+          "schema": {
+            "$ref": "#/backend/entities/BookReference"
+          },
+          "description": "Stores book reference metadata. Allows admins to create, update, and delete book reference documents.",
+          "params": [
+            {
+              "name": "bookReferenceId",
+              "description": "Unique identifier for the book reference."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "roles_admin",
+          "schema": {
+            "$ref": "#/backend/entities/roles_admin"
+          },
+          "description": "Stores admin roles. The existence of a document grants admin access.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the content management needs of the \"موقع عبد العزيز الجاسم\" application, focusing on stories, coloring pages, and book references. Given the requirement for admin users to be able to add, delete, and edit content, this structure prioritizes clear data segregation and secure content management. It leverages structural segregation to maintain a homogeneous security posture across collections and employs naming conventions to improve debuggability.\n\nThe design incorporates the following:\n\n1.  **Stories:** Stories and their pages are stored in a hierarchical structure to represent the 1:N relationship. This allows efficient querying of story pages for a specific story.\n2.  **Coloring Pages:** Coloring pages are stored in a flat collection, suitable for simple listing and retrieval.\n3.  **Book References:** Book references are stored in a flat collection, appropriate for displaying book information and purchase links.\n4.  **Admin Roles:** A separate collection `roles_admin` is used to manage admin roles. The existence of a document in this collection for a specific user ID grants admin privileges.\n\n**Authorization Independence:** Authorization independence is ensured by relying solely on `request.auth.uid` and the existence check in the `roles_admin` collection. No `get()` calls are required in the rules, enabling atomic operations.\n\n**QAPs Support:**\n\n*   The structure uses structural segregation, ensuring that listing operations can be securely performed on each collection, as each collection has a distinct security posture.\n*   Admin access is controlled via the `roles_admin` collection, ensuring that only authorized users can create, update, or delete content. This pattern is highly scalable and debuggable."
   }
 }
