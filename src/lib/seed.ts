@@ -2,7 +2,7 @@
 require('dotenv').config({ path: require('path').resolve(process.cwd(), '.env') });
 
 import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, writeBatch } from 'firebase/firestore';
+import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
 import images from './placeholder-images.json';
 import { exit } from 'process';
 
@@ -124,33 +124,29 @@ async function seedDatabase() {
     const batch = writeBatch(db);
 
     // Seed stories
-    const storiesCollection = collection(db, 'stories');
     stories.forEach(story => {
-        const docRef = collection(storiesCollection).doc(story.id);
+        const docRef = doc(db, 'stories', story.id);
         batch.set(docRef, story);
     });
     console.log(`Preparing to seed ${stories.length} stories.`);
 
     // Seed books
-    const booksCollection = collection(db, 'books');
     books.forEach(book => {
-        const docRef = collection(booksCollection).doc(book.id);
+        const docRef = doc(db, 'books', book.id);
         batch.set(docRef, book);
     });
     console.log(`Preparing to seed ${books.length} books.`);
 
     // Seed coloring pages
-    const coloringPagesCollection = collection(db, 'coloringPages');
     coloringPages.forEach(page => {
-        const docRef = collection(coloringPagesCollection).doc(page.id);
+        const docRef = doc(db, 'coloringPages', page.id);
         batch.set(docRef, page);
     });
     console.log(`Preparing to seed ${coloringPages.length} coloring pages.`);
 
     // Seed images
-    const imagesCollection = collection(db, 'images');
     images.forEach(image => {
-        const docRef = collection(imagesCollection).doc(image.id);
+        const docRef = doc(db, 'images', image.id);
         batch.set(docRef, image);
     });
     console.log(`Preparing to seed ${images.length} images.`);
