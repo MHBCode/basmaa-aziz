@@ -14,6 +14,7 @@ import { Textarea } from '../ui/textarea';
 import { FileUploader } from './file-uploader';
 import { PlusCircle, Trash2 } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
+import Image from 'next/image';
 
 const pageSchema = z.object({
   type: z.enum(['text', 'image']),
@@ -22,7 +23,7 @@ const pageSchema = z.object({
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'يجب أن يكون العنوان حرفين على الأقل.' }),
-  coverImageURL: z.string().url({ message: 'الرجاء إدخال رابط صالح للصورة.' }),
+  coverImageURL: z.string().min(1, { message: 'الرجاء رفع صورة للغلاف.' }),
   pages: z.array(pageSchema).min(1, { message: 'يجب أن تحتوي القصة على صفحة واحدة على الأقل.' }),
 });
 
@@ -49,11 +50,12 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
   }, [initialData, form, isOpen]);
 
   const handleCoverImageUpload = (url: string) => {
-    form.setValue('coverImageURL', url);
+    form.setValue('coverImageURL', url, { shouldValidate: true });
   };
   
   const handlePageImageUpload = (url: string, index: number) => {
     update(index, { type: 'image', content: url });
+    form.setValue(`pages.${index}.content`, url, { shouldValidate: true });
   };
 
 
@@ -86,13 +88,14 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
                 <FormItem>
                   <FormLabel>صورة الغلاف</FormLabel>
                   <FormControl>
-                    <>
-                      <Input placeholder="https://example.com/image.png" {...field} dir="ltr" />
-                       <FileUploader onUpload={handleCoverImageUpload} fileType="image" />
-                       {field.value && <img src={field.value} alt="Cover Preview" className="mt-4 w-48 h-36 object-cover rounded-md" />}
-                    </>
+                    <FileUploader onUpload={handleCoverImageUpload} fileType="image" />
                   </FormControl>
                   <FormMessage />
+                  {field.value && (
+                    <div className="relative mt-4 w-48 h-36 rounded-md overflow-hidden">
+                        <Image src={field.value} alt="Cover Preview" fill className="object-cover" />
+                    </div>
+                  )}
                 </FormItem>
               )}
             />
@@ -129,18 +132,21 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
                             name={`pages.${index}.content`}
                             render={({ field: contentField }) => (
                                 <FormItem>
-                                    <FormLabel>{form.watch(`pages.${index}.type`) === 'text' ? 'محتوى النص' : 'رابط الصورة'}</FormLabel>
+                                    <FormLabel>{form.watch(`pages.${index}.type`) === 'text' ? 'محتوى النص' : 'صورة الصفحة'}</FormLabel>
                                      {form.watch(`pages.${index}.type`) === 'text' ? (
                                         <FormControl>
                                             <Textarea placeholder="اكتب محتوى الصفحة هنا..." {...contentField} />
                                         </FormControl>
                                      ) : (
                                         <FormControl>
-                                            <>
-                                                <Input placeholder="https://example.com/page.png" {...contentField} dir="ltr"/>
-                                                <FileUploader onUpload={(url) => handlePageImageUpload(url, index)} fileType="image" />
-                                                {contentField.value && <img src={contentField.value} alt={`Page ${index+1} Preview`} className="mt-4 h-32 object-cover rounded-md" />}
-                                            </>
+                                          <div>
+                                            <FileUploader onUpload={(url) => handlePageImageUpload(url, index)} fileType="image" />
+                                            {contentField.value && (
+                                                <div className="relative mt-4 h-32 w-48 object-cover rounded-md overflow-hidden">
+                                                    <Image src={contentField.value} alt={`Page ${index+1} Preview`} fill className="object-cover" />
+                                                </div>
+                                            )}
+                                          </div>
                                         </FormControl>
                                      )}
                                     <FormMessage />

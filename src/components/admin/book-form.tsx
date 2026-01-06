@@ -12,11 +12,12 @@ import type { Book } from '@/lib/types';
 import { useEffect } from 'react';
 import { Textarea } from '../ui/textarea';
 import { FileUploader } from './file-uploader';
+import Image from 'next/image';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'يجب أن يكون العنوان حرفين على الأقل.' }),
   description: z.string().min(10, { message: 'يجب أن يكون الوصف 10 أحرف على الأقل.' }),
-  coverImageURL: z.string().url({ message: 'الرجاء إدخال رابط صالح للصورة.' }),
+  coverImageURL: z.string().min(1, { message: 'الرجاء رفع صورة للغلاف.' }),
   purchaseURL: z.string().url({ message: 'الرجاء إدخال رابط صالح للشراء.' }),
 });
 
@@ -38,7 +39,7 @@ export function BookForm({ isOpen, onClose, onSubmit, initialData }: BookFormPro
   }, [initialData, form, isOpen]);
   
   const handleImageUpload = (url: string) => {
-    form.setValue('coverImageURL', url);
+    form.setValue('coverImageURL', url, { shouldValidate: true });
   };
 
 
@@ -95,14 +96,15 @@ export function BookForm({ isOpen, onClose, onSubmit, initialData }: BookFormPro
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>صورة الغلاف</FormLabel>
-                  <FormControl>
-                    <>
-                      <Input placeholder="https://example.com/image.png" {...field} dir="ltr" />
-                       <FileUploader onUpload={handleImageUpload} fileType="image" />
-                       {field.value && <img src={field.value} alt="Preview" className="mt-4 w-32 h-48 object-cover rounded-md" />}
-                    </>
+                   <FormControl>
+                    <FileUploader onUpload={handleImageUpload} fileType="image" />
                   </FormControl>
                   <FormMessage />
+                  {field.value && (
+                    <div className="relative mt-4 w-32 h-48 rounded-md overflow-hidden">
+                        <Image src={field.value} alt="Preview" fill className="object-cover" />
+                    </div>
+                  )}
                 </FormItem>
               )}
             />

@@ -6,16 +6,16 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { ColoringPage } from '@/lib/types';
 import { useEffect } from 'react';
 import { FileUploader } from './file-uploader';
+import Image from 'next/image';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'يجب أن يكون العنوان حرفين على الأقل.' }),
-  imageURL: z.string().url({ message: 'الرجاء إدخال رابط صالح للصورة.' }),
-  pdfURL: z.string().url({ message: 'الرجاء إدخال رابط صالح لملف PDF.' }),
+  imageURL: z.string().min(1, { message: 'الرجاء رفع صورة للمعاينة.' }),
+  pdfURL: z.string().min(1, { message: 'الرجاء رفع ملف PDF.' }),
 });
 
 type ColoringPageFormProps = {
@@ -36,11 +36,11 @@ export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: Col
   }, [initialData, form, isOpen]);
 
   const handleImageUpload = (url: string) => {
-    form.setValue('imageURL', url);
+    form.setValue('imageURL', url, { shouldValidate: true });
   };
 
   const handlePdfUpload = (url: string) => {
-    form.setValue('pdfURL', url);
+    form.setValue('pdfURL', url, { shouldValidate: true });
   };
 
   return (
@@ -71,13 +71,14 @@ export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: Col
                 <FormItem>
                   <FormLabel>صورة المعاينة (Image)</FormLabel>
                   <FormControl>
-                    <>
-                      <Input placeholder="https://example.com/image.png" {...field} dir="ltr" />
-                      <FileUploader onUpload={handleImageUpload} fileType="image" />
-                      {field.value && <img src={field.value} alt="Preview" className="mt-4 w-48 h-36 object-cover rounded-md" />}
-                    </>
+                    <FileUploader onUpload={handleImageUpload} fileType="image" />
                   </FormControl>
                   <FormMessage />
+                  {field.value && (
+                     <div className="relative mt-4 w-48 h-36 rounded-md overflow-hidden">
+                        <Image src={field.value} alt="Preview" fill className="object-cover" />
+                    </div>
+                  )}
                 </FormItem>
               )}
             />
@@ -88,12 +89,16 @@ export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: Col
                 <FormItem>
                   <FormLabel>ملف الطباعة (PDF)</FormLabel>
                   <FormControl>
-                    <>
-                      <Input placeholder="https://example.com/file.pdf" {...field} dir="ltr" />
-                      <FileUploader onUpload={handlePdfUpload} fileType="application/pdf" />
-                    </>
+                    <FileUploader onUpload={handlePdfUpload} fileType="application/pdf" />
                   </FormControl>
                   <FormMessage />
+                   {field.value && (
+                    <p className="text-sm text-muted-foreground mt-2">
+                        <a href={field.value} target="_blank" rel="noopener noreferrer" className="underline">
+                            ملف PDF الحالي
+                        </a>
+                    </p>
+                  )}
                 </FormItem>
               )}
             />
