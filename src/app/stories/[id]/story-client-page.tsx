@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, Home } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
+import { cn } from '@/lib/utils';
 
 type StoryClientPageProps = {
   story: Story;
@@ -45,7 +46,7 @@ export default function StoryClientPage({ story }: StoryClientPageProps) {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
         <div className="absolute top-4 right-4 z-10">
-            <Button asChild variant="outline" size="icon">
+            <Button asChild variant="outline" size="icon" className="bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm">
               <Link href="/">
                 <Home className="h-4 w-4" />
                 <span className="sr-only">Home</span>
@@ -53,7 +54,7 @@ export default function StoryClientPage({ story }: StoryClientPageProps) {
             </Button>
         </div>
          <div className="absolute top-4 left-4 z-10">
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm">
               <Link href="/stories">
                 <span>العودة</span>
               </Link>
