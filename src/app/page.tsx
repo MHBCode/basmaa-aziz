@@ -41,7 +41,7 @@ const navItems = [
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen flex flex-col">
       <div className="fixed inset-0 w-full h-screen z-0">
         <video
             autoPlay
@@ -55,9 +55,9 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/50"></div>
       </div>
 
-      <main className="relative z-10 p-4 pb-12">
+      <header className="relative z-10 p-4">
         <div className="flex justify-start">
-            <header className="flex items-center gap-4">
+            <div className="flex items-center gap-4">
                 <Link href="/">
                     <Image
                         src="/logoAzeez.jpeg"
@@ -69,10 +69,12 @@ export default function Home() {
                     />
                 </Link>
                 <span className="text-xl font-bold text-white font-headline">بصمة عزيز</span>
-            </header>
+            </div>
         </div>
+      </header>
 
-        <section className="mt-8">
+      <main className="relative z-10 flex-grow flex items-center justify-center p-4 pb-12">
+        <section>
             <div className="container text-center">
                 <div className="flex flex-col items-center">
                     <h1 className="text-4xl md:text-6xl font-bold font-headline text-white leading-tight max-w-4xl">
