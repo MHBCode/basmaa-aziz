@@ -58,7 +58,7 @@ export default function AboutPage() {
                 </div>
             ))}
         </div>
-        <div className="absolute inset-0 bg-black/60"></div>
+        <div className="absolute inset-0 bg-black/[.65]"></div>
       </div>
       
       <div className="relative z-10 container py-12 md:py-16">
