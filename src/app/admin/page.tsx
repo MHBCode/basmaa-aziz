@@ -7,7 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/page-header';
-import { useToast } from '@/hooks/use-toast';
+import { AddStoryForm } from '@/components/admin/add-story-form';
+import { PlusCircle } from 'lucide-react';
 
 const ADMIN_PASSWORD = 'aziz'; // A simple password for now
 
@@ -30,7 +31,15 @@ function AdminDashboard() {
       ) : (
         <div className="mt-12 grid gap-8">
           <section>
-            <h3 className="text-2xl font-bold font-headline mb-4">القصص ({stories.length})</h3>
+            <div className='flex items-center justify-between mb-4'>
+              <h3 className="text-2xl font-bold font-headline">القصص ({stories.length})</h3>
+              <AddStoryForm>
+                <Button>
+                  <PlusCircle className="ml-2 h-4 w-4" />
+                  أضف قصة
+                </Button>
+              </AddStoryForm>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {stories.map(story => (
                 <Card key={story.id}>
