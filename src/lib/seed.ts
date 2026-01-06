@@ -1,27 +1,8 @@
 
-require('dotenv').config({ path: require('path').resolve(process.cwd(), '.env') });
-
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, writeBatch, doc } from 'firebase/firestore';
+'use client';
+import { initializeFirebase } from '@/firebase';
+import { collection, writeBatch, doc, getFirestore } from 'firebase/firestore';
 import images from './placeholder-images.json';
-import { exit } from 'process';
-
-const firebaseConfig = {
-    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
-
-if (!firebaseConfig.projectId) {
-    console.error("Firebase project ID is not set in environment variables. Please check your .env file.");
-    exit(1);
-}
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
 
 const stories = [
     {
@@ -119,48 +100,42 @@ const coloringPages = [
     },
 ];
 
-async function seedDatabase() {
+export async function seedDatabase() {
+    const { firestore } = initializeFirebase();
+    if (!firestore) {
+        throw new Error("Firestore is not initialized.");
+    }
     console.log("Starting to seed database...");
-    const batch = writeBatch(db);
+    const batch = writeBatch(firestore);
 
     // Seed stories
     stories.forEach(story => {
-        const docRef = doc(db, 'stories', story.id);
+        const docRef = doc(firestore, 'stories', story.id);
         batch.set(docRef, story);
     });
     console.log(`Preparing to seed ${stories.length} stories.`);
 
     // Seed books
     books.forEach(book => {
-        const docRef = doc(db, 'books', book.id);
+        const docRef = doc(firestore, 'books', book.id);
         batch.set(docRef, book);
     });
     console.log(`Preparing to seed ${books.length} books.`);
 
     // Seed coloring pages
     coloringPages.forEach(page => {
-        const docRef = doc(db, 'coloringPages', page.id);
+        const docRef = doc(firestore, 'coloringPages', page.id);
         batch.set(docRef, page);
     });
     console.log(`Preparing to seed ${coloringPages.length} coloring pages.`);
 
     // Seed images
     images.forEach(image => {
-        const docRef = doc(db, 'images', image.id);
+        const docRef = doc(firestore, 'images', image.id);
         batch.set(docRef, image);
     });
     console.log(`Preparing to seed ${images.length} images.`);
 
-    try {
-        await batch.commit();
-        console.log("Database seeded successfully!");
-    } catch (error) {
-        console.error("Error seeding database: ", error);
-    }
+    await batch.commit();
+    console.log("Database seeded successfully!");
 }
-
-seedDatabase().then(() => {
-    console.log("Seeding process finished.");
-    // Firebase connection keeps the script running, so we exit manually.
-    exit(0);
-});
