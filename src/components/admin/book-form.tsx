@@ -8,7 +8,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { Book } from '@/lib/types';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Textarea } from '../ui/textarea';
 import { FileUploader } from './file-uploader';
 import Image from 'next/image';
@@ -28,8 +28,6 @@ type BookFormProps = {
 };
 
 export function BookForm({ isOpen, onClose, onSubmit, initialData }: BookFormProps) {
-  const [isCoverImageValid, setIsCoverImageValid] = useState(!!initialData?.coverImageURL);
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: initialData || { title: '', description: '', coverImageURL: '', purchaseURL: '' },
@@ -37,14 +35,7 @@ export function BookForm({ isOpen, onClose, onSubmit, initialData }: BookFormPro
 
   useEffect(() => {
     form.reset(initialData || { title: '', description: '', coverImageURL: '', purchaseURL: '' });
-    setIsCoverImageValid(!!initialData?.coverImageURL);
   }, [initialData, form, isOpen]);
-  
-  const handleImageUpload = (url: string) => {
-    form.setValue('coverImageURL', url, { shouldValidate: true });
-    setIsCoverImageValid(!!url);
-  };
-
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -101,10 +92,9 @@ export function BookForm({ isOpen, onClose, onSubmit, initialData }: BookFormPro
                   <FormLabel>صورة الغلاف</FormLabel>
                    <FormControl>
                     <FileUploader 
-                        onUpload={handleImageUpload} 
+                        onUpload={(url) => field.onChange(url)} 
                         fileType="image"
                         currentValue={field.value}
-                        onValidationChange={setIsCoverImageValid}
                      />
                   </FormControl>
                   <FormMessage />
@@ -120,7 +110,7 @@ export function BookForm({ isOpen, onClose, onSubmit, initialData }: BookFormPro
               <Button type="button" variant="outline" onClick={onClose}>
                 إلغاء
               </Button>
-              <Button type="submit" disabled={!isCoverImageValid}>حفظ الكتاب</Button>
+              <Button type="submit">حفظ الكتاب</Button>
             </div>
           </form>
         </Form>
