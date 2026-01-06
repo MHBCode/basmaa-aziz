@@ -85,7 +85,7 @@ export default function Home() {
                     </p>
                 </div>
                 
-                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
                     {navItems.map((item) => (
                     <Link href={item.href} key={item.href} className="block group">
                         <Card className={cn(
