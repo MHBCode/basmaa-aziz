@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -88,7 +87,11 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
                 <FormItem>
                   <FormLabel>صورة الغلاف</FormLabel>
                   <FormControl>
-                    <FileUploader onUpload={handleCoverImageUpload} fileType="image" />
+                    <FileUploader 
+                        onUpload={handleCoverImageUpload} 
+                        fileType="image" 
+                        currentValue={field.value}
+                    />
                   </FormControl>
                   <FormMessage />
                   {field.value && (
@@ -112,7 +115,10 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
                             render={({ field }) => (
                                 <FormItem>
                                 <FormLabel>نوع الصفحة</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <Select onValueChange={(value) => {
+                                    field.onChange(value);
+                                    form.setValue(`pages.${index}.content`, ''); // Reset content on type change
+                                }} defaultValue={field.value}>
                                     <FormControl>
                                     <SelectTrigger>
                                         <SelectValue placeholder="اختر نوعًا" />
@@ -140,7 +146,11 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
                                      ) : (
                                         <FormControl>
                                           <div>
-                                            <FileUploader onUpload={(url) => handlePageImageUpload(url, index)} fileType="image" />
+                                            <FileUploader 
+                                                onUpload={(url) => handlePageImageUpload(url, index)} 
+                                                fileType="image"
+                                                currentValue={contentField.value}
+                                            />
                                             {contentField.value && (
                                                 <div className="relative mt-4 h-32 w-48 object-cover rounded-md overflow-hidden">
                                                     <Image src={contentField.value} alt={`Page ${index+1} Preview`} fill className="object-cover" />

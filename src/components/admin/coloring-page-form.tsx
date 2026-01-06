@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -6,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { ColoringPage } from '@/lib/types';
 import { useEffect } from 'react';
@@ -71,7 +71,11 @@ export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: Col
                 <FormItem>
                   <FormLabel>صورة المعاينة (Image)</FormLabel>
                   <FormControl>
-                    <FileUploader onUpload={handleImageUpload} fileType="image" />
+                    <FileUploader 
+                        onUpload={handleImageUpload} 
+                        fileType="image"
+                        currentValue={field.value}
+                    />
                   </FormControl>
                   <FormMessage />
                   {field.value && (
@@ -89,7 +93,11 @@ export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: Col
                 <FormItem>
                   <FormLabel>ملف الطباعة (PDF)</FormLabel>
                   <FormControl>
-                    <FileUploader onUpload={handlePdfUpload} fileType="application/pdf" />
+                    <FileUploader 
+                        onUpload={handlePdfUpload} 
+                        fileType="application/pdf"
+                        currentValue={field.value}
+                    />
                   </FormControl>
                   <FormMessage />
                    {field.value && (

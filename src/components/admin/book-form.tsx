@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -97,7 +96,11 @@ export function BookForm({ isOpen, onClose, onSubmit, initialData }: BookFormPro
                 <FormItem>
                   <FormLabel>صورة الغلاف</FormLabel>
                    <FormControl>
-                    <FileUploader onUpload={handleImageUpload} fileType="image" />
+                    <FileUploader 
+                        onUpload={handleImageUpload} 
+                        fileType="image"
+                        currentValue={field.value}
+                     />
                   </FormControl>
                   <FormMessage />
                   {field.value && (
