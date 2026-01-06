@@ -1,4 +1,6 @@
 
+'use client';
+
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -32,7 +34,8 @@ export function MobileNav() {
           <div className="flex flex-col h-full">
             <div className="flex items-center justify-between p-4 border-b">
               <Link href="/" className="flex items-center space-x-2 space-x-reverse" onClick={() => setOpen(false)}>
-                <Image src="/logoAzeez.jpeg" alt="Balsam Aziz Logo" width={140} height={40} />
+                <Image src="/logoAzeez.jpeg" alt="Balsam Aziz Logo" width={40} height={40} className="rounded-md" />
+                 <span className="font-bold font-headline text-primary text-lg">بصمة عزيز</span>
               </Link>
             </div>
             <nav className="flex flex-col gap-2 p-4 mt-6">
