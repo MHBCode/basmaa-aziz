@@ -26,8 +26,7 @@ const navItems = [
         href: '/coloring', 
         label: 'تلوين', 
         icon: Brush, 
-        cardColor: 'bg-secondary/20 hover:bg-secondary/30 border-secondary/30', 
-        iconColor: 'bg-secondary/20 text-secondary' 
+        cardColor: 'bg-secondary/20 hover:bg-secondary/30 border-secondary/30', ainColor: 'bg-secondary/20 text-secondary' 
     },
     {
         href: '/about',
@@ -84,7 +83,7 @@ export default function Home() {
                     </p>
                 </div>
                 
-                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-8 max-w-5xl mx-auto justify-center">
                     {navItems.map((item) => (
                     <Link href={item.href} key={item.href} className="block group">
                         <Card className={cn(
