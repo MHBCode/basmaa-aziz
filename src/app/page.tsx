@@ -63,7 +63,7 @@ export default function Home() {
         </div>
       )}
 
-      <div className={cn("relative z-10 transition-opacity duration-500", isVideoLoading ? 'opacity-0' : 'opacity-100')}>
+      <div className={cn("relative z-10 flex-grow flex flex-col transition-opacity duration-500", isVideoLoading ? 'opacity-0' : 'opacity-100')}>
         <header className="p-4">
             <div className="flex justify-start">
                 <div className="flex items-center gap-4">
