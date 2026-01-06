@@ -4,7 +4,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, Brush, Feather } from "lucide-react";
+import { BookOpen, Brush, Feather, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import React from "react";
 
@@ -30,6 +30,13 @@ const navItems = [
         cardColor: 'bg-secondary/20 hover:bg-secondary/30 border-secondary/30', 
         iconColor: 'bg-secondary/20 text-secondary' 
     },
+    {
+        href: '/about',
+        label: 'عن عبد العزيز',
+        icon: User,
+        cardColor: 'bg-pink-500/10 hover:bg-pink-500/20 border-pink-500/20',
+        iconColor: 'bg-pink-500/20 text-pink-500'
+    }
 ];
 
 export default function Home() {
@@ -76,7 +83,7 @@ export default function Home() {
                     </p>
                 </div>
                 
-                <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
                     {navItems.map((item) => (
                     <Link href={item.href} key={item.href} className="block group">
                         <Card className={cn(
