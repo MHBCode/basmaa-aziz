@@ -4,17 +4,23 @@
 import {
   createContext,
   useContext,
+  useState,
   useMemo,
   type PropsWithChildren,
+  type Dispatch,
+  type SetStateAction,
 } from 'react';
 import type { FirebaseApp } from 'firebase/app';
 import type { Auth } from 'firebase/auth';
 import type { Firestore } from 'firebase/firestore';
+import type { FirebaseServices } from '@/firebase';
+
 
 type FirebaseContextValue = {
   app: FirebaseApp | null;
   auth: Auth | null;
   firestore: Firestore | null;
+  setFirebase: Dispatch<SetStateAction<FirebaseServices>>;
 };
 
 const FirebaseContext = createContext<FirebaseContextValue | undefined>(
@@ -23,11 +29,13 @@ const FirebaseContext = createContext<FirebaseContextValue | undefined>(
 
 export function FirebaseProvider({
   children,
-  ...value
-}: PropsWithChildren<FirebaseContextValue>) {
-  // The provider can be rendered multiple times, so we need to memoize the
-  // value to avoid re-rendering the whole tree.
-  const memoizedValue = useMemo(() => value, [value]);
+}: PropsWithChildren) {
+  const [firebase, setFirebase] = useState<FirebaseServices>({ app: null, auth: null, firestore: null });
+  
+  const memoizedValue = useMemo(() => ({
+    ...firebase,
+    setFirebase,
+  }), [firebase]);
 
   return (
     <FirebaseContext.Provider value={memoizedValue}>
@@ -37,7 +45,11 @@ export function FirebaseProvider({
 }
 
 export function useFirebase() {
-  return useContext(FirebaseContext);
+  const context = useContext(FirebaseContext);
+  if (!context) {
+    throw new Error('useFirebase must be used within a FirebaseProvider');
+  }
+  return context;
 }
 
 export function useFirebaseApp() {

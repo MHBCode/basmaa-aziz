@@ -9,7 +9,7 @@ export * from './auth/use-user';
 export * from './firestore/use-collection';
 export * from './firestore/use-doc';
 
-type FirebaseServices = {
+export type FirebaseServices = {
   app: FirebaseApp | null;
   auth: Auth | null;
   firestore: Firestore | null;
@@ -20,7 +20,6 @@ type FirebaseServices = {
 let services: FirebaseServices | undefined;
 
 // This function is used to initialize Firebase services.
-// It should only be called once on the server.
 export function initializeFirebase(): FirebaseServices {
   if (services) {
     return services;
