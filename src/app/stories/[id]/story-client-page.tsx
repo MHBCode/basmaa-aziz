@@ -5,16 +5,16 @@ import Link from 'next/link';
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, Home } from 'lucide-react';
-import type { Story } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import type { Story, ImagePlaceholder } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 
 type StoryClientPageProps = {
   story: Story;
+  images: ImagePlaceholder[];
 };
 
-export default function StoryClientPage({ story }: StoryClientPageProps) {
-  const coverImage = PlaceHolderImages.find((p) => p.id === story.coverImageId);
+export default function StoryClientPage({ story, images }: StoryClientPageProps) {
+  const coverImage = images.find((p) => p.id === story.coverImageId);
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
@@ -71,7 +71,7 @@ export default function StoryClientPage({ story }: StoryClientPageProps) {
                 <Carousel setApi={setApi} className="w-full" dir="rtl" opts={{ direction: 'rtl' }}>
                   <CarouselContent>
                     {story.pages.map((page, index) => {
-                      const pageImage = page.type === 'image' ? PlaceHolderImages.find(p => p.id === page.content) : null;
+                      const pageImage = page.type === 'image' ? images.find(p => p.id === page.content) : null;
                       return (
                           <CarouselItem key={index}>
                               <div className="prose prose-lg dark:prose-invert max-w-none mx-auto text-foreground/90 font-body leading-relaxed text-lg text-justify flex flex-col items-center justify-center min-h-[300px] text-right gap-4">
@@ -80,7 +80,7 @@ export default function StoryClientPage({ story }: StoryClientPageProps) {
                                     <div className='relative w-full aspect-video rounded-lg overflow-hidden shadow-md'>
                                       <Image 
                                         src={pageImage.imageUrl}
-                                        alt={pageImage.description}
+                                        alt={pageImage.description ?? 'Story image'}
                                         fill
                                         className='object-cover'
                                         sizes='(max-width: 768px) 90vw, 80vw'
