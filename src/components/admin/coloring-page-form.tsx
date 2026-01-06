@@ -8,14 +8,14 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import type { ColoringPage } from '@/lib/types';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FileUploader } from './file-uploader';
 import Image from 'next/image';
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'يجب أن يكون العنوان حرفين على الأقل.' }),
-  imageURL: z.string().min(1, { message: 'الرجاء رفع صورة للمعاينة.' }),
-  pdfURL: z.string().min(1, { message: 'الرجاء رفع ملف PDF.' }),
+  imageURL: z.string().url({ message: 'الرجاء رفع صورة للمعاينة.' }),
+  pdfURL: z.string().url({ message: 'الرجاء رفع ملف PDF.' }),
 });
 
 type ColoringPageFormProps = {
@@ -26,6 +26,9 @@ type ColoringPageFormProps = {
 };
 
 export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: ColoringPageFormProps) {
+  const [isImageValid, setIsImageValid] = useState(!!initialData?.imageURL);
+  const [isPdfValid, setIsPdfValid] = useState(!!initialData?.pdfURL);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: initialData || { title: '', imageURL: '', pdfURL: '' },
@@ -33,14 +36,18 @@ export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: Col
 
   useEffect(() => {
     form.reset(initialData || { title: '', imageURL: '', pdfURL: '' });
+    setIsImageValid(!!initialData?.imageURL);
+    setIsPdfValid(!!initialData?.pdfURL);
   }, [initialData, form, isOpen]);
 
   const handleImageUpload = (url: string) => {
     form.setValue('imageURL', url, { shouldValidate: true });
+    setIsImageValid(!!url);
   };
 
   const handlePdfUpload = (url: string) => {
     form.setValue('pdfURL', url, { shouldValidate: true });
+    setIsPdfValid(!!url);
   };
 
   return (
@@ -75,6 +82,7 @@ export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: Col
                         onUpload={handleImageUpload} 
                         fileType="image"
                         currentValue={field.value}
+                        onValidationChange={setIsImageValid}
                     />
                   </FormControl>
                   <FormMessage />
@@ -97,6 +105,7 @@ export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: Col
                         onUpload={handlePdfUpload} 
                         fileType="application/pdf"
                         currentValue={field.value}
+                        onValidationChange={setIsPdfValid}
                     />
                   </FormControl>
                   <FormMessage />
@@ -114,7 +123,7 @@ export function ColoringPageForm({ isOpen, onClose, onSubmit, initialData }: Col
               <Button type="button" variant="outline" onClick={onClose}>
                 إلغاء
               </Button>
-              <Button type="submit">حفظ الصفحة</Button>
+              <Button type="submit" disabled={!isImageValid || !isPdfValid}>حفظ الصفحة</Button>
             </div>
           </form>
         </Form>

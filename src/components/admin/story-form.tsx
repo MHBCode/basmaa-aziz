@@ -8,7 +8,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import type { Story } from '@/lib/types';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Textarea } from '../ui/textarea';
 import { FileUploader } from './file-uploader';
 import { PlusCircle, Trash2 } from 'lucide-react';
@@ -22,7 +22,7 @@ const pageSchema = z.object({
 
 const formSchema = z.object({
   title: z.string().min(2, { message: 'يجب أن يكون العنوان حرفين على الأقل.' }),
-  coverImageURL: z.string().min(1, { message: 'الرجاء رفع صورة للغلاف.' }),
+  coverImageURL: z.string().url({ message: 'الرجاء رفع صورة للغلاف.' }),
   pages: z.array(pageSchema).min(1, { message: 'يجب أن تحتوي القصة على صفحة واحدة على الأقل.' }),
 });
 
@@ -34,6 +34,8 @@ type StoryFormProps = {
 };
 
 export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormProps) {
+  const [isCoverImageValid, setIsCoverImageValid] = useState(!!initialData?.coverImageURL);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: initialData || { title: '', coverImageURL: '', pages: [{ type: 'text', content: '' }] },
@@ -46,10 +48,12 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
 
   useEffect(() => {
     form.reset(initialData || { title: '', coverImageURL: '', pages: [{ type: 'text', content: '' }] });
+    setIsCoverImageValid(!!initialData?.coverImageURL);
   }, [initialData, form, isOpen]);
 
   const handleCoverImageUpload = (url: string) => {
     form.setValue('coverImageURL', url, { shouldValidate: true });
+    setIsCoverImageValid(!!url);
   };
   
   const handlePageImageUpload = (url: string, index: number) => {
@@ -91,6 +95,7 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
                         onUpload={handleCoverImageUpload} 
                         fileType="image" 
                         currentValue={field.value}
+                        onValidationChange={setIsCoverImageValid}
                     />
                   </FormControl>
                   <FormMessage />
@@ -150,6 +155,7 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
                                                 onUpload={(url) => handlePageImageUpload(url, index)} 
                                                 fileType="image"
                                                 currentValue={contentField.value}
+                                                onValidationChange={() => {}}
                                             />
                                             {contentField.value && (
                                                 <div className="relative mt-4 h-32 w-48 object-cover rounded-md overflow-hidden">
@@ -186,7 +192,7 @@ export function StoryForm({ isOpen, onClose, onSubmit, initialData }: StoryFormP
                     <Button type="button" variant="outline" onClick={onClose}>
                         إلغاء
                     </Button>
-                    <Button type="submit">حفظ القصة</Button>
+                    <Button type="submit" disabled={!isCoverImageValid}>حفظ القصة</Button>
                 </div>
             </DialogFooter>
           </form>
