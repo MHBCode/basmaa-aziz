@@ -78,7 +78,6 @@ export default function AboutPage() {
                 src="/IMG_4505.MP4"
                 autoPlay
                 loop
-                muted
                 playsInline
                 controls
                 className="w-full h-auto rounded-xl shadow-2xl"
