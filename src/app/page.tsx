@@ -58,7 +58,7 @@ export default function Home() {
       </div>
 
        {isVideoLoading && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center">
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-background/80">
           <Loader2 className="h-16 w-16 animate-spin text-primary" />
         </div>
       )}
@@ -102,7 +102,7 @@ export default function Home() {
                         <Link href={item.href} key={item.href} className="block group">
                             <Card className={cn(
                             "aspect-square flex items-center justify-center transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl",
-                            "backdrop-blur-xl",
+                            "backdrop-blur",
                             item.cardColor
                             )}>
                             <CardContent className="p-6 flex flex-col items-center justify-center gap-6 text-center">
