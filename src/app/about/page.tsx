@@ -1,10 +1,8 @@
 
 import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/page-header";
 import { Home, User, Heart, Award, Languages, Swords, BookOpen, Paintbrush } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
 
 const images = [
     '/IMG_3998.PNG', '/IMG_3999.JPG', '/IMG_4003.JPG', '/IMG_4122.PNG',
@@ -78,6 +76,7 @@ export default function AboutPage() {
                 src="/IMG_4505.MP4"
                 autoPlay
                 loop
+                muted
                 playsInline
                 controls
                 className="w-full h-auto rounded-xl shadow-2xl"
