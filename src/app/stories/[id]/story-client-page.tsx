@@ -74,11 +74,9 @@ function PdfStory({ story }: StoryClientPageProps) {
   const [numPages, setNumPages] = useState<number>();
   const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1.0);
-  const [isLoading, setIsLoading] = useState(true);
 
   function onDocumentLoadSuccess({ numPages }: { numPages: number }): void {
     setNumPages(numPages);
-    setIsLoading(false);
   }
 
   const goToPrevPage = () => setPageNumber(prev => Math.max(prev - 1, 1));
@@ -98,7 +96,6 @@ function PdfStory({ story }: StoryClientPageProps) {
           loading={<div className='flex justify-center items-center h-96'><Loader2 className='h-8 w-8 animate-spin' /></div>}
           onLoadError={(error) => {
             console.error(error);
-            setIsLoading(false);
           }}
         >
           <Page pageNumber={pageNumber} scale={scale} renderTextLayer={false} />
