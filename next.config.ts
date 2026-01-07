@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   },
   eslint: {
     ignoreDuringBuilds: true,
-  },
+p  },
   images: {
     remotePatterns: [
       {
@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+    ],
+  },
+  experimental: {
+    allowedDevOrigins: [
+      'https://6000-firebase-studio-1767608211894.cluster-hllxpfasbba62ri4b2ygaupuxu.cloudworkstations.dev',
     ],
   },
 };
