@@ -1,8 +1,11 @@
 
+'use client';
+
 import { Button } from "@/components/ui/button";
-import { Home, User, Heart, Award, Languages, Swords, BookOpen, Paintbrush } from "lucide-react";
+import { Home, User, Heart, Award, Languages, Swords, BookOpen, Paintbrush, Play, Pause, RotateCcw, VolumeX, Volume2 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import React, { useState, useRef, useEffect } from "react";
 
 const images = [
     '/IMG_3998.PNG', '/IMG_3999.JPG', '/IMG_4003.JPG', '/IMG_4122.PNG',
@@ -36,8 +39,60 @@ const sections = [
 ]
 
 export default function AboutPage() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+
   // We'll rotate images to fill the grid, even if there are more grid cells than images
   const gridImages = Array.from({ length: 24 }, (_, i) => images[i % images.length]);
+  
+  const handlePlayPause = () => {
+    if (videoRef.current) {
+      if (videoRef.current.paused) {
+        videoRef.current.play();
+        setIsPlaying(true);
+      } else {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      }
+    }
+  };
+
+  const handleReplay = () => {
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play();
+      setIsPlaying(true);
+    }
+  };
+
+  const handleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+        const handlePlay = () => setIsPlaying(true);
+        const handlePause = () => setIsPlaying(false);
+
+        video.addEventListener('play', handlePlay);
+        video.addEventListener('pause', handlePause);
+
+        // Set initial state based on autoplay
+        setIsPlaying(!video.paused);
+        setIsMuted(video.muted);
+
+        return () => {
+            video.removeEventListener('play', handlePlay);
+            video.removeEventListener('pause', handlePause);
+        };
+    }
+  }, []);
+
 
   return (
     <div className="relative min-h-screen">
@@ -73,15 +128,29 @@ export default function AboutPage() {
             <p className="max-w-2xl mx-auto mt-4 text-lg text-white/80">تعرف على الطفل الملهم وراء هذه القصص والإبداعات.</p>
             <div className="max-w-3xl mx-auto mt-8">
               <video
+                ref={videoRef}
                 src="/IMG_4505.MP4"
                 autoPlay
                 loop
                 muted
                 playsInline
-                controls
                 className="w-full h-auto rounded-xl shadow-2xl"
               >
               </video>
+              <div className="mt-4 flex justify-center gap-2">
+                <Button onClick={handlePlayPause} variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
+                  {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
+                  <span className="mr-2">{isPlaying ? 'إيقاف مؤقت' : 'تشغيل'}</span>
+                </Button>
+                <Button onClick={handleReplay} variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
+                  <RotateCcw className="h-5 w-5" />
+                  <span className="mr-2">إعادة</span>
+                </Button>
+                <Button onClick={handleMute} variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
+                  {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+                  <span className="mr-2">{isMuted ? 'إلغاء الكتم' : 'كتم'}</span>
+                </Button>
+              </div>
             </div>
         </div>
         <div className="mt-12 max-w-4xl mx-auto space-y-10">
