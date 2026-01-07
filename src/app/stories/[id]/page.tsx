@@ -11,7 +11,9 @@ type StoryPageProps = {
 
 async function getStory(id: string): Promise<Story | undefined> {
   try {
-    const res = await fetch('/story.json', { cache: 'no-store' });
+    const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http';
+    const host = process.env.VERCEL_URL || 'localhost:9002';
+    const res = await fetch(`${protocol}://${host}/story.json`, { cache: 'no-store' });
      if (!res.ok) {
         throw new Error(`Failed to fetch stories: ${res.statusText}`);
     }
@@ -28,8 +30,8 @@ async function getStory(id: string): Promise<Story | undefined> {
   }
 }
 
-export default async function StoryPage({ params: { id } }: StoryPageProps) {
-  const story = await getStory(id);
+export default async function StoryPage({ params }: StoryPageProps) {
+  const story = await getStory(params.id);
 
   if (!story) {
     notFound();
