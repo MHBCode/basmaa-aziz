@@ -138,17 +138,17 @@ export default function AboutPage() {
               >
               </video>
               <div className="mt-4 flex justify-center gap-2">
-                <Button onClick={handlePlayPause} variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
+                <Button onClick={handlePlayPause} variant="outline" size="icon" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
                   {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
-                  <span className="mr-2">{isPlaying ? 'إيقاف مؤقت' : 'تشغيل'}</span>
+                  <span className="sr-only">{isPlaying ? 'Pause' : 'Play'}</span>
                 </Button>
-                <Button onClick={handleReplay} variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
+                <Button onClick={handleReplay} variant="outline" size="icon" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
                   <RotateCcw className="h-5 w-5" />
-                  <span className="mr-2">إعادة</span>
+                  <span className="sr-only">Replay</span>
                 </Button>
-                <Button onClick={handleMute} variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
+                <Button onClick={handleMute} variant="outline" size="icon" className="bg-white/10 text-white border-white/20 hover:bg-white/20">
                   {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-                  <span className="mr-2">{isMuted ? 'إلغاء الكتم' : 'كتم'}</span>
+                  <span className="sr-only">{isMuted ? 'Unmute' : 'Mute'}</span>
                 </Button>
               </div>
             </div>
@@ -205,3 +205,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    
