@@ -22,7 +22,7 @@ export default function BooksPage() {
       </div>
       <PageHeader 
         title="مكتبة المؤلف"
-        description="تصفح مجموعة الكتب المنشورة لعبد العزيز الجاسم. كل كتاب يأخذك في رحلة فريدة."
+        description="تصفح مجموعة الكتب المفضلة لعبد العزيز الجاسم. كل كتاب يأخذك في رحلة فريدة."
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mt-12">
         {books.map((book) => {

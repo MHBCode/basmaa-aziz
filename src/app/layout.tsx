@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'موقع عبد العزيز الجاسم',
-  description: 'الموقع الرسمي للكاتب عبد العزيز الجاسم. استكشف القصص والكتب وصفحات التلوين.',
+  description: 'الموقع الرسمي للطفل عبد العزيز الجاسم. استكشف القصص والكتب وصفحات التلوين.',
 };
 
 export default function RootLayout({
