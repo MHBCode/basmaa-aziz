@@ -3,10 +3,16 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
-import { Home, Download } from 'lucide-react';
+import { Home, Loader2 } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
+
+const PdfViewer = dynamic(() => import('@/components/pdf-viewer'), {
+  ssr: false,
+  loading: () => <div className='flex justify-center items-center h-96'><Loader2 className='h-8 w-8 animate-spin' /></div>
+});
 
 function TraditionalStory({ story }: { story: Story }) {
   const [api, setApi] = React.useState<CarouselApi>();
@@ -62,17 +68,10 @@ function TraditionalStory({ story }: { story: Story }) {
 }
 
 function PdfStory({ story }: { story: Story }) {
-    return (
-        <div className="flex flex-col items-center justify-center text-center py-16 gap-4">
-            <p className="text-lg text-muted-foreground">هذه القصة متاحة كملف PDF.</p>
-            <Button asChild size="lg">
-                <a href={story.pdfURL} download target="_blank">
-                    <Download className="ml-2 h-5 w-5" />
-                    تحميل القصة
-                </a>
-            </Button>
-        </div>
-    )
+    if (!story.pdfURL) {
+        return null;
+    }
+    return <PdfViewer file={story.pdfURL} />;
 }
 
 export default function StoryClientPage({ story }: { story: Story }) {
