@@ -4,10 +4,11 @@ export type Story = {
   id: string;
   title: string;
   coverImageURL: string;
-  pages: {
+  pages?: {
     type: 'text' | 'image';
     content: string; 
   }[];
+  pdfURL?: string;
 };
 
 export type ColoringPage = {
