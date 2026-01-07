@@ -2,16 +2,11 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import React, { useState } from 'react';
+import React from 'react';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight, Home, Loader2, ZoomIn, ZoomOut } from 'lucide-react';
+import { Home } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
-import { Document, Page, pdfjs } from 'react-pdf';
-import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
-import 'react-pdf/dist/esm/Page/TextLayer.css';
-
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 type StoryClientPageProps = {
   story: Story;
@@ -71,58 +66,14 @@ function TraditionalStory({ story }: StoryClientPageProps) {
 }
 
 function PdfStory({ story }: StoryClientPageProps) {
-  const [numPages, setNumPages] = useState<number>();
-  const [pageNumber, setPageNumber] = useState(1);
-  const [scale, setScale] = useState(1.0);
-
-  function onDocumentLoadSuccess({ numPages }: { numPages: number }): void {
-    setNumPages(numPages);
-  }
-
-  const goToPrevPage = () => setPageNumber(prev => Math.max(prev - 1, 1));
-  const goToNextPage = () => setPageNumber(prev => Math.min(prev + 1, numPages || 1));
-
-  const zoomIn = () => setScale(prev => Math.min(prev + 0.2, 2));
-  const zoomOut = () => setScale(prev => Math.max(prev - 0.2, 0.5));
-  
-  const encodedPdfUrl = story.pdfURL ? encodeURI(story.pdfURL) : undefined;
-
-  return (
-    <div className='flex flex-col items-center w-full'>
-      <div className='relative w-full overflow-auto' style={{ WebkitOverflowScrolling: 'touch' }}>
-        <Document
-          file={encodedPdfUrl}
-          onLoadSuccess={onDocumentLoadSuccess}
-          loading={<div className='flex justify-center items-center h-96'><Loader2 className='h-8 w-8 animate-spin' /></div>}
-          onLoadError={(error) => {
-            console.error(error);
-          }}
-        >
-          <Page pageNumber={pageNumber} scale={scale} renderTextLayer={false} />
-        </Document>
-      </div>
-
-      <div className='mt-8 flex items-center justify-center gap-x-2 md:gap-x-4 sticky bottom-4 z-20 bg-card/80 backdrop-blur-sm p-2 rounded-full border shadow-lg'>
-        <Button onClick={zoomOut} disabled={scale <= 0.5} variant="outline" size="icon">
-          <ZoomOut className='h-4 w-4' />
-        </Button>
-        <Button onClick={goToPrevPage} disabled={pageNumber <= 1} variant="outline">
-          <ArrowRight className='h-4 w-4 ml-1' />
-          <span>السابق</span>
-        </Button>
-        <div className="py-2 text-center text-sm text-muted-foreground tabular-nums px-2">
-          صفحة {pageNumber} من {numPages || '...'}
+    // PDF functionality is temporarily disabled due to a library incompatibility.
+    // It will be re-enabled in a future update.
+    return (
+        <div className="text-center text-muted-foreground p-8 border rounded-lg">
+            <h3 className="text-lg font-semibold">ميزة عرض PDF غير متاحة حالياً</h3>
+            <p className="mt-2">نحن نعمل على إصلاح مشكلة توافق. يرجى المحاولة مرة أخرى في وقت لاحق.</p>
         </div>
-        <Button onClick={goToNextPage} disabled={!numPages || pageNumber >= numPages} variant="outline">
-           <span>التالي</span>
-           <ArrowLeft className='h-4 w-4 mr-1' />
-        </Button>
-        <Button onClick={zoomIn} disabled={scale >= 2} variant="outline" size="icon">
-          <ZoomIn className='h-4 w-4' />
-        </Button>
-      </div>
-    </div>
-  );
+    );
 }
 
 export default function StoryClientPage({ story }: StoryClientPageProps) {
