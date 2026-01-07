@@ -76,7 +76,7 @@ export default function StoryClientPage({ story }: { story: Story }) {
         <div className="absolute top-4 left-4 z-10">
           <Button asChild variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm">
             <Link href="/stories">
-              <span>العودة</span>
+              <span>العودة للقصص</span>
             </Link>
           </Button>
         </div>
