@@ -12,28 +12,28 @@ const navItems = [
         href: '/stories', 
         label: 'القصص', 
         icon: Feather, 
-        cardColor: 'bg-accent/20 hover:bg-accent/50 border-accent/30', 
+        cardColor: 'bg-accent/25 hover:bg-accent/50 border-accent/30', 
         iconColor: 'bg-accent/20 text-accent' 
     },
     { 
         href: '/books', 
         label: 'كتب', 
         icon: BookOpen, 
-        cardColor: 'bg-primary/20 hover:bg-primary/50 border-primary/30', 
+        cardColor: 'bg-primary/25 hover:bg-primary/50 border-primary/30', 
         iconColor: 'bg-primary/20 text-primary' 
     },
     { 
         href: '/coloring', 
         label: 'تلوين', 
         icon: Brush, 
-        cardColor: 'bg-secondary/20 hover:bg-secondary/50 border-secondary/30', 
+        cardColor: 'bg-secondary/25 hover:bg-secondary/50 border-secondary/30', 
         iconColor: 'bg-secondary/20 text-secondary' 
     },
     {
         href: '/about',
         label: 'عن عبد العزيز',
         icon: User,
-        cardColor: 'bg-pink-500/[.25] hover:bg-pink-500/[.55] border-pink-500/20',
+        cardColor: 'bg-pink-500/[.30] hover:bg-pink-500/[.55] border-pink-500/20',
         iconColor: 'bg-pink-500/20 text-pink-500'
     }
 ];
@@ -102,7 +102,7 @@ export default function Home() {
                         <Link href={item.href} key={item.href} className="block group">
                             <Card className={cn(
                             "aspect-square flex items-center justify-center transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl",
-                            "backdrop-blur-lg",
+                            "backdrop-blur-xl",
                             item.cardColor
                             )}>
                             <CardContent className="p-6 flex flex-col items-center justify-center gap-6 text-center">
