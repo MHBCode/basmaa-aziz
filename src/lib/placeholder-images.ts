@@ -2,6 +2,13 @@
 import type { ImagePlaceholder } from "./types";
 
 export const images: ImagePlaceholder[] = [
+    // Story: Abdulaziz and Honesty
+    {
+        id: 'abdulaziz-and-honesty-cover',
+        description: 'A thoughtful young boy in a library, representing honesty and stories.',
+        imageUrl: 'https://picsum.photos/seed/105/600/450',
+        imageHint: 'boy library'
+    },
     // Story: The Lost Roar
     {
         id: 'the-lost-roar-cover',

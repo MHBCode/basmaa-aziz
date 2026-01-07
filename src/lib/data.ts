@@ -13,6 +13,12 @@ function findImage(id: string) {
 
 export const stories: Story[] = [
     {
+        id: 'abdulaziz-and-honesty',
+        title: 'عبدالعزيز والصدق',
+        coverImageURL: findImage('abdulaziz-and-honesty-cover'),
+        pdfURL: '/عبدالعزيز والصدق.pdf',
+    },
+    {
         id: 'the-lost-roar',
         title: 'الأسد الذي فقد زئيره',
         coverImageURL: findImage('the-lost-roar-cover'),
