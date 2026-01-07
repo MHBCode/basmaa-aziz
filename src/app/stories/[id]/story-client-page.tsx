@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Home, Download } from 'lucide-react';
+import { Home } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 
@@ -61,26 +61,6 @@ function TraditionalStory({ story }: { story: Story }) {
   );
 }
 
-function PdfStory({ story }: { story: Story }) {
-  if (!story.pdfURL) {
-    return <p className="text-center text-muted-foreground">ملف القصة غير متوفر.</p>;
-  }
-  return (
-      <div className="w-full flex flex-col items-center justify-center min-h-[400px] text-center gap-4 p-8 border rounded-lg bg-muted/40">
-          <h3 className="text-xl font-bold font-headline">هذه القصة متاحة كملف PDF</h3>
-          <p className="text-muted-foreground">
-              لعرض القصة، يرجى تحميل الملف.
-          </p>
-          <Button asChild>
-              <a href={story.pdfURL} download target="_blank">
-                  <Download className="ml-2 h-4 w-4" />
-                  تحميل القصة
-              </a>
-          </Button>
-      </div>
-  );
-}
-
 export default function StoryClientPage({ story }: { story: Story }) {
   return (
     <div className="bg-background overflow-x-hidden">
@@ -117,7 +97,7 @@ export default function StoryClientPage({ story }: { story: Story }) {
         <div className="w-[94vw] mx-auto">
           <div className="bg-card shadow-2xl rounded-xl p-4 md:p-8">
             <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary text-center mb-8">{story.title}</h1>
-            {story.pdfURL ? <PdfStory story={story} /> : <TraditionalStory story={story} />}
+            <TraditionalStory story={story} />
           </div>
         </div>
       </div>

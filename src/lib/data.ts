@@ -16,7 +16,16 @@ export const stories: Story[] = [
         id: 'abdulaziz-and-honesty',
         title: 'عبدالعزيز والصدق',
         coverImageURL: findImage('abdulaziz-and-honesty-cover'),
-        pdfURL: '/Abdkazizstory1.pdf',
+        pages: [
+            {
+                type: 'text',
+                content: 'في قصة اليوم، سنتعلم عن أهمية الصدق وكيف أن الكذبة الصغيرة يمكن أن تؤدي إلى مشاكل كبيرة. عبدالعزيز، بطل قصتنا، تعلم هذا الدرس بالطريقة الصعبة.'
+            },
+            {
+                type: 'image',
+                content: findImage('abdulaziz-and-honesty-cover')
+            }
+        ]
     },
     {
         id: 'the-lost-roar',
