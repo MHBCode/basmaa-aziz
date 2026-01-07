@@ -72,7 +72,7 @@ export default function AboutPage() {
         </div>
         <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl font-headline text-white">عن عبد العزيز</h2>
-            <p className="max-w-2xl mx-auto mt-4 text-lg text-white/80">تعرف على الشاب الملهم وراء هذه القصص والإبداعات.</p>
+            <p className="max-w-2xl mx-auto mt-4 text-lg text-white/80">تعرف على الطفل الملهم وراء هذه القصص والإبداعات.</p>
             <div className="max-w-3xl mx-auto mt-8">
               <video
                 src="/IMG_4505.MP4"
