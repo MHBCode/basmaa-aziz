@@ -4,6 +4,7 @@
         "title": "عبدالعزيز والصدق",
         "author": "عبدالعزيز الجاسم",
         "coverImage": "image1.png",
+        "storyID":"1",
         "pages": [
           {
             "pageNumber": 1,
@@ -47,6 +48,7 @@
         "title": "سالم والنجمة الصغيرة",
         "author": "قصة تعليمية",
         "coverImage": "image2.png",
+        "storyID":"2",
         "pages": [
           {
             "pageNumber": 1,

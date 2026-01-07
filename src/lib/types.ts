@@ -2,6 +2,7 @@
 
 export type Story = {
   id: string;
+  storyID?: string;
   title: string;
   author: string;
   coverImage: string;

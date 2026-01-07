@@ -9,19 +9,6 @@ type StoryPageProps = {
   };
 };
 
-// Helper function to generate a URL-friendly slug from a title
-function slugify(text: string) {
-  return text
-    .toString()
-    .toLowerCase()
-    .replace(/\s+/g, '-') // Replace spaces with -
-    .replace(/[^\w\-]+/g, '') // Remove all non-word chars
-    .replace(/\-\-+/g, '-') // Replace multiple - with single -
-    .replace(/^-+/, '') // Trim - from start of text
-    .replace(/-+$/, ''); // Trim - from end of text
-}
-
-
 async function getStory(id: string): Promise<Story | undefined> {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/story.json`, { cache: 'no-store' });
@@ -29,7 +16,8 @@ async function getStory(id: string): Promise<Story | undefined> {
         throw new Error(`Failed to fetch stories: ${res.statusText}`);
     }
     const data = await res.json();
-    const story = data.stories.find((story: Omit<Story, 'id'>) => slugify(story.title) === id);
+    // Find the story by its storyID
+    const story = data.stories.find((story: Story) => story.storyID === id);
     if (story) {
         return { ...story, id };
     }
