@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from "next/link";
@@ -103,7 +102,7 @@ export default function Home() {
                         <Link href={item.href} key={item.href} className="block group">
                             <Card className={cn(
                             "aspect-square flex items-center justify-center transition-all duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-xl",
-                            "backdrop-blur-sm",
+                            "backdrop-blur-2xl",
                             item.cardColor
                             )}>
                             <CardContent className="p-6 flex flex-col items-center justify-center gap-6 text-center">
