@@ -8,11 +8,7 @@ import { Home, Download } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 
-type StoryClientPageProps = {
-  story: Story;
-};
-
-function TraditionalStory({ story }: StoryClientPageProps) {
+function TraditionalStory({ story }: { story: Story }) {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
@@ -65,30 +61,21 @@ function TraditionalStory({ story }: StoryClientPageProps) {
   );
 }
 
-function PdfStory({ story }: StoryClientPageProps) {
-    if (!story.pdfURL) {
-        return <p>ملف القصة غير موجود.</p>;
-    }
-    // Encode the URL to handle special characters and spaces
-    const encodedUrl = encodeURI(story.pdfURL);
-
+function PdfStory({ story }: { story: Story }) {
     return (
-        <div className="text-center text-foreground p-8 border rounded-lg flex flex-col items-center gap-4">
-            <h3 className="text-xl font-semibold">هذه القصة متاحة كملف PDF.</h3>
-            <p className="max-w-prose">
-                لعرض القصة، يرجى تحميل الملف. يمكنك قراءته على جهازك أو طباعته.
-            </p>
-            <Button asChild>
-                <a href={encodedUrl} download>
-                    <Download className="ml-2 h-4 w-4" />
-                    تحميل القصة (PDF)
+        <div className="flex flex-col items-center justify-center text-center py-16 gap-4">
+            <p className="text-lg text-muted-foreground">هذه القصة متاحة كملف PDF.</p>
+            <Button asChild size="lg">
+                <a href={story.pdfURL} download target="_blank">
+                    <Download className="ml-2 h-5 w-5" />
+                    تحميل القصة
                 </a>
             </Button>
         </div>
-    );
+    )
 }
 
-export default function StoryClientPage({ story }: StoryClientPageProps) {
+export default function StoryClientPage({ story }: { story: Story }) {
   return (
     <div className="bg-background overflow-x-hidden">
       <div className="relative h-96">

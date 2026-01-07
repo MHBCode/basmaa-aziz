@@ -15,8 +15,8 @@ async function getStory(id: string): Promise<Story | undefined> {
 }
 
 
-export default async function StoryPage({ params }: StoryPageProps) {
-  const story = await getStory(params.id);
+export default async function StoryPage({ params: { id } }: StoryPageProps) {
+  const story = await getStory(id);
 
   if (!story) {
     notFound();
