@@ -2,6 +2,8 @@
 import { notFound } from 'next/navigation';
 import StoryClientPage from './story-client-page';
 import type { Story } from '@/lib/types';
+import { promises as fs } from 'fs';
+import path from 'path';
 
 type StoryPageProps = {
   params: {
@@ -11,13 +13,10 @@ type StoryPageProps = {
 
 async function getStory(id: string): Promise<Story | undefined> {
   try {
-    const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http';
-    const host = process.env.VERCEL_URL || 'localhost:9002';
-    const res = await fetch(`${protocol}://${host}/story.json`, { cache: 'no-store' });
-     if (!res.ok) {
-        throw new Error(`Failed to fetch stories: ${res.statusText}`);
-    }
-    const data = await res.json();
+    const filePath = path.join(process.cwd(), 'public', 'story.json');
+    const fileContents = await fs.readFile(filePath, 'utf8');
+    const data = JSON.parse(fileContents);
+
     // Find the story by its storyID
     const story = data.stories.find((story: Story) => story.storyID === id);
     if (story) {
@@ -25,7 +24,7 @@ async function getStory(id: string): Promise<Story | undefined> {
     }
     return undefined;
   } catch (error) {
-    console.error("Error fetching story:", error);
+    console.error("Error reading story.json:", error);
     return undefined;
   }
 }

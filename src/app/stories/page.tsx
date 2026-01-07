@@ -6,23 +6,23 @@ import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Home } from "lucide-react";
 import type { Story } from "@/lib/types";
+import { promises as fs } from 'fs';
+import path from 'path';
 
 async function getStories(): Promise<Story[]> {
   try {
-    const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http';
-    const host = process.env.VERCEL_URL || 'localhost:9002';
-    const res = await fetch(`${protocol}://${host}/story.json`, { cache: 'no-store' });
-    if (!res.ok) {
-        throw new Error(`Failed to fetch stories: ${res.statusText}`);
-    }
-    const data = await res.json();
-    // Use storyID from the JSON file as the unique ID for navigation
+    // Correctly read the file from the filesystem
+    const filePath = path.join(process.cwd(), 'public', 'story.json');
+    const fileContents = await fs.readFile(filePath, 'utf8');
+    const data = JSON.parse(fileContents);
+    
+    // The rest of the logic remains the same
     return data.stories.map((story: any) => ({
       ...story,
       id: story.storyID,
     }));
   } catch (error) {
-    console.error("Error fetching stories:", error);
+    console.error("Error reading story.json:", error);
     return [];
   }
 }
