@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   },
   eslint: {
     ignoreDuringBuilds: true,
-p  },
+  },
   images: {
     remotePatterns: [
       {
