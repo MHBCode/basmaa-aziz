@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Home } from 'lucide-react';
+import { Home, Download } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 
@@ -66,12 +66,24 @@ function TraditionalStory({ story }: StoryClientPageProps) {
 }
 
 function PdfStory({ story }: StoryClientPageProps) {
-    // PDF functionality is temporarily disabled due to a library incompatibility.
-    // It will be re-enabled in a future update.
+    if (!story.pdfURL) {
+        return <p>ملف القصة غير موجود.</p>;
+    }
+    // Encode the URL to handle special characters and spaces
+    const encodedUrl = encodeURI(story.pdfURL);
+
     return (
-        <div className="text-center text-muted-foreground p-8 border rounded-lg">
-            <h3 className="text-lg font-semibold">ميزة عرض PDF غير متاحة حالياً</h3>
-            <p className="mt-2">نحن نعمل على إصلاح مشكلة توافق. يرجى المحاولة مرة أخرى في وقت لاحق.</p>
+        <div className="text-center text-foreground p-8 border rounded-lg flex flex-col items-center gap-4">
+            <h3 className="text-xl font-semibold">هذه القصة متاحة كملف PDF.</h3>
+            <p className="max-w-prose">
+                لعرض القصة، يرجى تحميل الملف. يمكنك قراءته على جهازك أو طباعته.
+            </p>
+            <Button asChild>
+                <a href={encodedUrl} download>
+                    <Download className="ml-2 h-4 w-4" />
+                    تحميل القصة (PDF)
+                </a>
+            </Button>
         </div>
     );
 }
@@ -112,7 +124,7 @@ export default function StoryClientPage({ story }: StoryClientPageProps) {
         <div className="w-[94vw] mx-auto">
           <div className="bg-card shadow-2xl rounded-xl p-4 md:p-8">
             <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary text-center mb-8">{story.title}</h1>
-            {story.pdfURL && story.pdfURL !== '#' ? <PdfStory story={story} /> : <TraditionalStory story={story} />}
+            {story.pdfURL ? <PdfStory story={story} /> : <TraditionalStory story={story} />}
           </div>
         </div>
       </div>
