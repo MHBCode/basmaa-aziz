@@ -11,7 +11,7 @@ type StoryPageProps = {
 
 async function getStory(id: string): Promise<Story | undefined> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/story.json`, { cache: 'no-store' });
+    const res = await fetch('/story.json', { cache: 'no-store' });
      if (!res.ok) {
         throw new Error(`Failed to fetch stories: ${res.statusText}`);
     }

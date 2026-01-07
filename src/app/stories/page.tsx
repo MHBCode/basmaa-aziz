@@ -9,7 +9,7 @@ import type { Story } from "@/lib/types";
 
 async function getStories(): Promise<Story[]> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/story.json`, { cache: 'no-store' });
+    const res = await fetch('/story.json', { cache: 'no-store' });
     if (!res.ok) {
         throw new Error(`Failed to fetch stories: ${res.statusText}`);
     }
@@ -45,7 +45,7 @@ export default async function StoriesPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-12">
         {stories.map((story) => (
             <Card key={story.id} className="overflow-hidden group">
-            <Link href={`/stories/${story.id}`} className="block">
+            <Link href={`/stories/${story.storyID}`} className="block">
                 <CardHeader className="p-0 border-b">
                 <div className="aspect-w-4 aspect-h-3">
                     {story.coverImage && (
