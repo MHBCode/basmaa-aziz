@@ -73,6 +73,18 @@ export default function AboutPage() {
         <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl font-headline text-white">عن عبد العزيز</h2>
             <p className="max-w-2xl mx-auto mt-4 text-lg text-white/80">تعرف على الشاب الملهم وراء هذه القصص والإبداعات.</p>
+            <div className="max-w-3xl mx-auto mt-8">
+              <video
+                src="/IMG_4505.MP4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                className="w-full h-auto rounded-xl shadow-2xl"
+              >
+              </video>
+            </div>
         </div>
         <div className="mt-12 max-w-4xl mx-auto space-y-10">
             {sections.map((section, index) => (
