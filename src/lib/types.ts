@@ -3,10 +3,11 @@
 export type Story = {
   id: string;
   title: string;
-  coverImageURL: string;
-  pages?: {
-    type: 'text' | 'image';
-    content: string; 
+  author: string;
+  coverImage: string;
+  pages: {
+    pageNumber: number;
+    textContent: string;
   }[];
 };
 

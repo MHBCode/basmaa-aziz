@@ -33,18 +33,7 @@ function TraditionalStory({ story }: { story: Story }) {
           return (
             <CarouselItem key={index}>
               <div className="prose prose-lg dark:prose-invert max-w-none mx-auto text-foreground/90 font-body leading-relaxed text-lg text-justify flex flex-col items-center justify-center min-h-[300px] text-right gap-4">
-                {page.type === 'text' && <p>{page.content}</p>}
-                {page.type === 'image' && (
-                  <div className='relative w-full aspect-video rounded-lg overflow-hidden shadow-md'>
-                    <Image
-                      src={page.content}
-                      alt={`Image for page ${index + 1}`}
-                      fill
-                      className='object-cover'
-                      sizes='(max-width: 768px) 90vw, 80vw'
-                    />
-                  </div>
-                )}
+                <p>{page.textContent}</p>
               </div>
             </CarouselItem>
           );
@@ -65,9 +54,9 @@ export default function StoryClientPage({ story }: { story: Story }) {
   return (
     <div className="bg-background overflow-x-hidden">
       <div className="relative h-96">
-        {story.coverImageURL && (
+        {story.coverImage && (
           <Image
-            src={story.coverImageURL}
+            src={`/${story.coverImage}`}
             alt={story.title}
             fill
             className="object-cover"
