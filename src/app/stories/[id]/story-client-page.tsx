@@ -86,12 +86,14 @@ function PdfStory({ story }: StoryClientPageProps) {
 
   const zoomIn = () => setScale(prev => Math.min(prev + 0.2, 2));
   const zoomOut = () => setScale(prev => Math.max(prev - 0.2, 0.5));
+  
+  const encodedPdfUrl = story.pdfURL ? encodeURI(story.pdfURL) : undefined;
 
   return (
     <div className='flex flex-col items-center w-full'>
       <div className='relative w-full overflow-auto' style={{ WebkitOverflowScrolling: 'touch' }}>
         <Document
-          file={story.pdfURL}
+          file={encodedPdfUrl}
           onLoadSuccess={onDocumentLoadSuccess}
           loading={<div className='flex justify-center items-center h-96'><Loader2 className='h-8 w-8 animate-spin' /></div>}
           onLoadError={(error) => {
