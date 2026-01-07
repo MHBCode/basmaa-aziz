@@ -16,7 +16,7 @@ export const stories: Story[] = [
         id: 'abdulaziz-and-honesty',
         title: 'عبدالعزيز والصدق',
         coverImageURL: findImage('abdulaziz-and-honesty-cover'),
-        pdfURL: '/عبدالعزيز والصدق.pdf',
+        pdfURL: '/Abdkazizstory1.pdf',
     },
     {
         id: 'the-lost-roar',
