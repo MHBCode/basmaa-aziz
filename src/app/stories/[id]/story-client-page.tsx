@@ -112,7 +112,7 @@ export default function StoryClientPage({ story }: StoryClientPageProps) {
         <div className="w-[94vw] mx-auto">
           <div className="bg-card shadow-2xl rounded-xl p-4 md:p-8">
             <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary text-center mb-8">{story.title}</h1>
-            {story.pdfURL ? <PdfStory story={story} /> : <TraditionalStory story={story} />}
+            {story.pdfURL && story.pdfURL !== '#' ? <PdfStory story={story} /> : <TraditionalStory story={story} />}
           </div>
         </div>
       </div>
