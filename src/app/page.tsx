@@ -12,28 +12,28 @@ const navItems = [
         href: '/stories', 
         label: 'القصص', 
         icon: Feather, 
-        cardColor: 'bg-accent/30 hover:bg-accent/50 border-accent/30', 
+        cardColor: 'bg-accent/20 hover:bg-accent/50 border-accent/30', 
         iconColor: 'bg-accent/20 text-accent' 
     },
     { 
         href: '/books', 
         label: 'كتب', 
         icon: BookOpen, 
-        cardColor: 'bg-primary/30 hover:bg-primary/50 border-primary/30', 
+        cardColor: 'bg-primary/20 hover:bg-primary/50 border-primary/30', 
         iconColor: 'bg-primary/20 text-primary' 
     },
     { 
         href: '/coloring', 
         label: 'تلوين', 
         icon: Brush, 
-        cardColor: 'bg-secondary/30 hover:bg-secondary/50 border-secondary/30', 
+        cardColor: 'bg-secondary/20 hover:bg-secondary/50 border-secondary/30', 
         iconColor: 'bg-secondary/20 text-secondary' 
     },
     {
         href: '/about',
         label: 'عن عبد العزيز',
         icon: User,
-        cardColor: 'bg-pink-500/[.35] hover:bg-pink-500/[.55] border-pink-500/20',
+        cardColor: 'bg-pink-500/[.25] hover:bg-pink-500/[.55] border-pink-500/20',
         iconColor: 'bg-pink-500/20 text-pink-500'
     }
 ];
@@ -85,7 +85,7 @@ export default function Home() {
             </div>
         </header>
 
-        <main className={cn("flex-grow flex items-center justify-center p-4")}>
+        <main className="flex-grow flex items-center justify-center p-4">
             <section>
                 <div className="container text-center">
                     <div className="flex flex-col items-center">
