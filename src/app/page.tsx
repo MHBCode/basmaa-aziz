@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from "next/link";
@@ -86,7 +87,7 @@ export default function Home() {
         </header>
 
         <main className="flex-grow flex items-center justify-center p-4">
-            <section>
+            <section className="w-[98%]">
                 <div className="container text-center">
                     <div className="flex flex-col items-center">
                         <h1 className="text-4xl md:text-6xl font-bold font-headline text-white leading-tight max-w-4xl">
