@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Home } from 'lucide-react';
+import { Home, Download } from 'lucide-react';
 import type { Story } from '@/lib/types';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel';
 
@@ -62,21 +62,23 @@ function TraditionalStory({ story }: { story: Story }) {
 }
 
 function PdfStory({ story }: { story: Story }) {
-    if (!story.pdfURL) {
-        return <p className="text-center text-muted-foreground">ملف القصة غير متوفر.</p>;
-    }
-    return (
-        <div className="w-full aspect-[4/5] md:aspect-video rounded-lg overflow-hidden">
-            <object data={story.pdfURL} type="application/pdf" width="100%" height="100%">
-                <p className="p-4 text-center">
-                    متصفحك لا يدعم عرض ملفات PDF. 
-                    <a href={story.pdfURL} className="text-primary hover:underline" download>
-                        يمكنك تحميل القصة من هنا.
-                    </a>
-                </p>
-            </object>
-        </div>
-    );
+  if (!story.pdfURL) {
+    return <p className="text-center text-muted-foreground">ملف القصة غير متوفر.</p>;
+  }
+  return (
+      <div className="w-full flex flex-col items-center justify-center min-h-[400px] text-center gap-4 p-8 border rounded-lg bg-muted/40">
+          <h3 className="text-xl font-bold font-headline">هذه القصة متاحة كملف PDF</h3>
+          <p className="text-muted-foreground">
+              لعرض القصة، يرجى تحميل الملف.
+          </p>
+          <Button asChild>
+              <a href={story.pdfURL} download target="_blank">
+                  <Download className="ml-2 h-4 w-4" />
+                  تحميل القصة
+              </a>
+          </Button>
+      </div>
+  );
 }
 
 export default function StoryClientPage({ story }: { story: Story }) {
