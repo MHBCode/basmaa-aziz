@@ -58,12 +58,15 @@ export default function Home() {
       </div>
 
        {isVideoLoading && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/30 backdrop-blur-md">
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/30">
           <Loader2 className="h-16 w-16 animate-spin text-white" />
         </div>
       )}
 
-      <div className={cn("relative z-10 flex-grow flex flex-col transition-opacity duration-500", isVideoLoading ? 'opacity-0' : 'opacity-100')}>
+      <div className={cn(
+          "relative z-10 flex-grow flex flex-col transition-all duration-500", 
+          isVideoLoading ? 'opacity-0 blur-sm' : 'opacity-100 blur-0'
+        )}>
         <header className="p-4">
             <div className="flex justify-start">
                 <div className="flex items-center gap-4">
