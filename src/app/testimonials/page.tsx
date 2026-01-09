@@ -17,7 +17,7 @@ type Testimonial = {
   created_at: string;
 };
 
-const API_URL = 'https://script.google.com/macros/s/AKfycbxVNGeSWkTnmoOdtsw6QoNYe9555JeTDO_Be1KJ9C7zfU-62Ya0xwQPzOZyfEjd5w4y/exec';
+const API_URL = '/api/testimonials';
 const API_KEY = '7fa82a77-29c4-4dba-a831-9ecdee5bebfa';
 
 export default function TestimonialsPage() {
@@ -29,28 +29,46 @@ export default function TestimonialsPage() {
   const { toast } = useToast();
 
   const fetchTestimonials = async () => {
+    const traceId = `GET-${Date.now()}`;
+    console.log(`[${traceId}] Fetching testimonials from`, API_URL);
+  
     try {
       setIsLoading(true);
-      const response = await fetch(API_URL);
+  
+      const response = await fetch(API_URL, {
+        method: "GET",
+        cache: "no-store",
+      });
+  
+      console.log(`[${traceId}] status=`, response.status, response.statusText);
+  
       const result = await response.json();
-      if (result.ok && Array.isArray(result.data)) {
-        // Sort newest first
-        const sortedData = result.data.sort((a: Testimonial, b: Testimonial) => 
+      console.log(`[${traceId}] parsed result:`, result);
+  
+      if (!result?.ok) {
+        throw new Error(result?.error || "GET request failed with ok:false");
+      }
+  
+      if (Array.isArray(result.data)) {
+        const sortedData = result.data.sort((a: Testimonial, b: Testimonial) =>
           new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
         );
         setTestimonials(sortedData);
+      } else {
+        setTestimonials([]);
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Failed to fetch testimonials:", error);
       toast({
         variant: "destructive",
         title: "خطأ في التحميل",
-        description: "لم نتمكن من تحميل الرسائل. الرجاء المحاولة مرة أخرى.",
+        description: error.message || "لم نتمكن من تحميل الرسائل. الرجاء المحاولة مرة أخرى.",
       });
     } finally {
       setIsLoading(false);
     }
   };
+  
 
   useEffect(() => {
     fetchTestimonials();
@@ -58,6 +76,11 @@ export default function TestimonialsPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+  
+    const traceId = `POST-${Date.now()}`;
+    console.log(`[${traceId}] Submitting testimonial...`);
+    console.log(`[${traceId}] name length=`, name.trim().length, "message length=", message.trim().length);
+  
     if (!name.trim() || !message.trim()) {
       toast({
         variant: "destructive",
@@ -66,31 +89,42 @@ export default function TestimonialsPage() {
       });
       return;
     }
-
+  
     setIsSubmitting(true);
+  
     try {
+      const payload = { name: name.trim(), message: message.trim() };
+      console.log(`[${traceId}] POST payload:`, payload);
+  
       const response = await fetch(API_URL, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          'X-Api-Key': API_KEY,
+          "Content-Type": "application/json",
+          "X-Api-Key": API_KEY,
         },
-        body: JSON.stringify({ name, message }),
+        body: JSON.stringify(payload),
       });
-      
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ message: 'An unknown error occurred.' }));
-        throw new Error(errorData.message || `Request failed with status ${response.status}`);
+  
+      console.log(`[${traceId}] status=`, response.status, response.statusText);
+  
+      const result = await response.json();
+      console.log(`[${traceId}] parsed result:`, result);
+  
+      if (!result?.ok) {
+        throw new Error(result?.error || "Submission failed with ok:false");
       }
-
+  
       toast({
         title: "تم الإرسال بنجاح!",
-        description: "شكراً لك على رسالتك. ستظهر بعد المراجعة.",
+        description: "شكراً لك على رسالتك.",
       });
-      setName('');
-      setMessage('');
-      setTimeout(() => fetchTestimonials(), 2000);
-
+  
+      setName("");
+      setMessage("");
+  
+      // Immediately refresh list
+      fetchTestimonials();
+  
     } catch (error: any) {
       console.error("Failed to submit testimonial:", error);
       toast({
@@ -102,6 +136,7 @@ export default function TestimonialsPage() {
       setIsSubmitting(false);
     }
   };
+  
 
   return (
     <div className="container py-12 md:py-16">
