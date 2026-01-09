@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { BookOpen, Brush, Feather, User, Loader2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import React, { useState } from "react";
+import LatestTestimonialToast from "@/components/latest-testimonial-toast";
 
 const navItems = [
     { 
@@ -127,6 +128,7 @@ export default function Home() {
             </section>
         </main>
       </div>
+      <LatestTestimonialToast />
     </div>
   );
 }
