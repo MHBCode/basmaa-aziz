@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
-import { Home, Loader2, Send, AlertCircle, ExternalLink } from "lucide-react";
+import { Home, Loader2, Send, AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -14,28 +14,6 @@ import { firestore } from '@/lib/firebase';
 import type { Comment as Testimonial } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
-function MissingIndexError({ url }: { url: string }) {
-    return (
-        <Alert variant="destructive" className="max-w-4xl mx-auto mb-8">
-          <AlertCircle className="h-4 w-4" />
-          <AlertTitle>Action Required: Create Firestore Index</AlertTitle>
-          <AlertDescription>
-            <p className="mb-4">
-              To fetch testimonials, a specific database index must be created in your Firebase project. This is a one-time setup.
-            </p>
-            <Button asChild>
-              <a href={url} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="ml-2 h-4 w-4" />
-                Click here to create the index
-              </a>
-            </Button>
-            <p className="mt-4 text-sm">After creating the index, it may take a few minutes to become active. Please refresh this page after a few minutes.</p>
-          </AlertDescription>
-        </Alert>
-    );
-}
-
-
 export default function TestimonialsPage() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -45,18 +23,15 @@ export default function TestimonialsPage() {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [indexCreationUrl, setIndexCreationUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchTestimonials = async () => {
       setIsLoading(true);
       setError(null);
-      setIndexCreationUrl(null);
       
       try {
         const testimonialsCol = collection(firestore, 'testimonials');
         const q = query(testimonialsCol, where('status', '==', 'approved'), orderBy('createdAt', 'desc'));
-
         const testimonialSnapshot = await getDocs(q);
         
         const testimonialList = testimonialSnapshot.docs.map(doc => {
@@ -64,16 +39,8 @@ export default function TestimonialsPage() {
         });
 
         setTestimonials(testimonialList);
-
       } catch (err: any) {
-        if (err.code === 'failed-precondition' && err.message.includes('https://')) {
-            const urlMatch = err.message.match(/(https?:\/\/[^\s]+)/);
-            if (urlMatch) {
-                setIndexCreationUrl(urlMatch[0]);
-                setError("A database index is required."); // Set a generic error as the UI is handled by indexCreationUrl
-                return;
-            }
-        }
+        console.error("FIRESTORE FETCH ERROR:", err);
         setError("We could not fetch the messages. There might be a problem with the server connection.");
         setTestimonials([]);
       } finally {
@@ -136,9 +103,7 @@ export default function TestimonialsPage() {
         </Button>
       </div>
 
-       {indexCreationUrl && <MissingIndexError url={indexCreationUrl} />}
-
-       {error && !indexCreationUrl && (
+       {error && (
         <Alert variant="destructive" className="max-w-4xl mx-auto mb-8">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>خطأ في تحميل الرسائل</AlertTitle>
