@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { BookOpen, Brush, Feather, User, Loader2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import LatestTestimonialToast from "@/components/latest-testimonial-toast";
 
 const navItems = [
@@ -50,6 +50,16 @@ const navItems = [
 export default function Home() {
   const [isVideoLoading, setIsVideoLoading] = useState(true);
 
+  useEffect(() => {
+    // Set a timeout to hide the loader after 5 seconds as a fallback
+    const timer = setTimeout(() => {
+      setIsVideoLoading(false);
+    }, 5000);
+
+    return () => clearTimeout(timer); // Cleanup the timer
+  }, []);
+
+
   return (
     <div className="relative min-h-screen flex flex-col">
       <div className="fixed inset-0 w-full h-screen z-0">
@@ -67,14 +77,14 @@ export default function Home() {
       </div>
 
        {isVideoLoading && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-background/80">
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-background/80 backdrop-blur-sm">
           <Loader2 className="h-16 w-16 animate-spin text-primary" />
         </div>
       )}
 
       <div className={cn(
           "relative z-10 flex-grow flex flex-col transition-all duration-500", 
-          isVideoLoading ? 'opacity-0 backdrop-blur-md' : 'opacity-100'
+          isVideoLoading ? 'opacity-0' : 'opacity-100'
         )}>
         <header className="p-4">
             <div className="flex justify-start">
