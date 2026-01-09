@@ -1,9 +1,9 @@
-# fly.toml app configuration file generated for basmataziz on 2026-01-05T21:28:54Z
+# fly.toml app configuration file generated for basmat-aziz on 2026-01-09T14:34:54Z
 #
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
 
-app = 'basmataziz'
+app = 'basmat-aziz'
 primary_region = 'cdg'
 
 [build]
