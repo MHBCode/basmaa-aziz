@@ -7,12 +7,12 @@ import { getAuth } from "firebase/auth";
 // Your web app's Firebase configuration
 // IMPORTANT: Replace this with your actual Firebase config object
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  "projectId": "studio-387232007-db11e",
+  "appId": "1:1017707727220:web:65298f3e996663f0e58421",
+  "apiKey": "AIzaSyAhsFYNxiplioeGtHn_ZRZit4PiwZMpEdk",
+  "authDomain": "studio-387232007-db11e.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "1017707727220"
 };
 
 // Initialize Firebase

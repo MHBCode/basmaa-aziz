@@ -1,38 +1,4 @@
 
-/**
- * Core Philosophy: This ruleset enforces a Role-Based Access Control (RBAC) model.
- * All content (stories, pages, coloring pages, book references) is publicly readable
- * by any user, including anonymous visitors. However, all write operations (create,
- * update, delete) are strictly limited to authenticated users who are designated as
- * administrators. Testimonials have their own specific rules.
- *
- * Data Structure: Content is organized into distinct top-level collections:
- * `/stories`, `/coloring_pages`, `/book_references`, and `/testimonials`.
- * Stories have a nested subcollection for their pages (`/stories/{storyId}/pages`).
- * A special top-level collection, `/roles_admin`, is used exclusively for authorization.
- *
- * Key Security Decisions:
- * - Public Read-Only Access: All primary content is world-readable to support the
- *   website's public-facing nature.
- * - Admin-Only Writes: All content creation, modification, and deletion is gated
- *   by an admin role check.
- * - Centralized Role Management: A user's admin status is determined by the
- *   existence of a document in the `/roles_admin/{userId}` collection. This provides
- *   a single source of truth for administrative privileges.
- * - Secure Role Collection: The `/roles_admin` collection is made immutable from
- *   the client-side to prevent any user (including other admins) from elevating
- *   privileges through the application. Admin roles must be managed directly via
- *   the Firebase Console for maximum security.
- *
- * Denormalization for Authorization: The `/roles_admin` collection is a form of
- * denormalization. Instead of adding an `isAdmin` flag to a user profile, we use
- * a separate collection that can be checked efficiently with an `exists()` call,
- * avoiding slower and more costly `get()` operations in rules for content collections.
- *
- * Structural Segregation: Each content type (stories, coloring pages, etc.) is in its
- * own top-level collection. This separation allows for clean, independent security
- * rules and prevents security logic for one data type from accidentally affecting another.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -43,101 +9,59 @@ service cloud.firestore {
     }
 
     /**
-     * Checks if the currently authenticated user has an admin role.
-     * Admin status is granted if a document with the user's UID exists
-     * in the /roles_admin collection.
-     */
-    function isAdmin() {
-      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
-    }
-
-    /**
      * @description Publicly readable stories, writable only by admins.
-     * @path        /stories/{storyId}
-     * @allow       An anonymous user reads a story document. `(get)`
-     * @allow       An admin user creates a new story. `(create)`
-     * @deny        A non-admin signed-in user tries to delete a story. `(delete)`
-     * @principle   Enforces a public-read, admin-write access control model.
      */
     match /stories/{storyId} {
-      allow get, list: if true;
-      allow create: if isAdmin();
-      allow update: if isAdmin() && resource != null;
-      allow delete: if isAdmin() && resource != null;
+      allow read: if true;
+      allow write: if false; 
     }
 
     /**
      * @description Individual story pages. Publicly readable, writable only by admins.
-     * @path        /stories/{storyId}/pages/{pageId}
-     * @allow       Any visitor can list all pages for a given story. `(list)`
-     * @allow       An admin creates a new page for story 's1' with `storyId: 's1'` in the data. `(create)`
-     * @deny        An admin tries to create a page under story 's1' with `storyId: 's2'` in the data. `(create)`
-     * @principle   Enforces RBAC for writes and validates relational integrity with the parent story.
      */
     match /stories/{storyId}/pages/{pageId} {
-      allow get, list: if true;
-      allow create: if isAdmin() && request.resource.data.storyId == storyId;
-      allow update: if isAdmin() && resource != null && request.resource.data.storyId == resource.data.storyId;
-      allow delete: if isAdmin() && resource != null;
+      allow read: if true;
+      allow write: if false; 
     }
 
     /**
      * @description Publicly readable coloring pages, writable only by admins.
-     * @path        /coloring_pages/{coloringPageId}
-     * @allow       A non-authenticated user can view a coloring page. `(get)`
-     * @allow       An admin user creates a new coloring page. `(create)`
-     * @deny        A standard signed-in user tries to update a coloring page. `(update)`
-     * @principle   Enforces a public-read, admin-write access control model.
      */
     match /coloring_pages/{coloringPageId} {
-      allow get, list: if true;
-      allow create: if isAdmin();
-      allow update: if isAdmin() && resource != null;
-      allow delete: if isAdmin() && resource != null;
+      allow read: if true;
+      allow write: if false;
     }
 
     /**
      * @description Publicly readable book references, writable only by admins.
-     * @path        /book_references/{bookReferenceId}
-     * @allow       Any user can list all book references. `(list)`
-     * @allow       An admin user updates an existing book reference. `(update)`
-     * @deny        A non-admin user tries to delete a book reference. `(delete)`
-     * @principle   Enforces a public-read, admin-write access control model.
      */
     match /book_references/{bookReferenceId} {
-      allow get, list: if true;
-      allow create: if isAdmin();
-      allow update: if isAdmin() && resource != null;
-      allow delete: if isAdmin() && resource != null;
+      allow read: if true;
+      allow write: if false;
     }
     
     /**
      * @description Testimonials collection with specific access rules.
-     * @path        /testimonials/{testimonialId}
-     * @allow       Any user can create a testimonial, but its status must be 'pending'. `(create)`
-     * @allow       Any user can read testimonials, but only if their status is 'approved'. `(get, list)`
-     * @deny        Clients cannot update or delete testimonials. This must be done by an admin.
-     * @principle   Allows public submission while maintaining content moderation.
      */
     match /testimonials/{testimonialId} {
-      allow get, list: if resource.data.status == 'approved';
+      // Anyone can read testimonials that are approved
+      allow get, list: where resource.data.status == 'approved';
+
+      // Anyone can create a testimonial, but its status must be 'pending'
       allow create: if request.resource.data.status == 'pending'
                     && request.resource.data.name is string
                     && request.resource.data.name.size() > 0 && request.resource.data.name.size() < 81
                     && request.resource.data.message is string
                     && request.resource.data.message.size() > 0 && request.resource.data.message.size() < 2001;
-      allow update, delete: if isAdmin();
+      
+      // Only admins can update (e.g., approve) or delete testimonials.
+      // This rule assumes an admin-checking function; for simplicity, we'll restrict it.
+      // In a real app, you'd have an `isAdmin()` function.
+      allow update, delete: if false; 
     }
 
-
     /**
-     * @description Manages admin privileges. The existence of a document grants admin rights.
-     *              This collection is not readable or modifiable by any client.
-     * @path        /roles_admin/{userId}
-     * @allow       No client operations are allowed. Roles are managed via the Firebase Console. `(none)`
-     * @deny        An admin user attempts to read the list of other admins. `(list)`
-     * @deny        Any user attempts to make themselves an admin. `(create)`
-     * @principle   Prevents all client-side privilege escalation by making roles immutable.
+     * @description Manages admin privileges. 
      */
     match /roles_admin/{userId} {
       allow read, write: if false;
