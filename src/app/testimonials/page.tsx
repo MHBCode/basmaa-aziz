@@ -27,20 +27,44 @@ export default function TestimonialsPage() {
 
   useEffect(() => {
     const fetchTestimonials = async () => {
+      console.log('--- Step 1: Starting to fetch testimonials ---');
+      setIsLoading(true);
+      setError(null);
       try {
-        setIsLoading(true);
-        setError(null);
         const testimonialsCol = collection(firestore, 'testimonials');
+        console.log('--- Step 2: Created collection reference ---', testimonialsCol);
+        
         const q = query(testimonialsCol, where('status', '==', 'approved'), orderBy('createdAt', 'desc'));
+        console.log('--- Step 3: Created query ---', q);
+
+        console.log('--- Step 4: Attempting to get documents from Firestore... ---');
         const testimonialSnapshot = await getDocs(q);
-        const testimonialList = testimonialSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Testimonial));
+        console.log('--- Step 5: Successfully received response from Firestore ---');
+        
+        console.log(`--- Step 6: Found ${testimonialSnapshot.docs.length} documents. ---`);
+        if (testimonialSnapshot.empty) {
+          console.log('--- Firestore query returned no approved testimonials. ---');
+        }
+
+        const testimonialList = testimonialSnapshot.docs.map(doc => {
+          console.log('--- Processing doc:', doc.id, doc.data());
+          return { id: doc.id, ...doc.data() } as Testimonial;
+        });
+
         setTestimonials(testimonialList);
-      } catch (err) {
-        console.error("Failed to fetch testimonials:", err);
+        console.log('--- Step 7: Successfully set testimonials in state. ---');
+
+      } catch (err: any) {
+        console.error("---!!!!!!!!!! FIRESTORE FETCH ERROR !!!!!!!!!! ---");
+        console.error("ERROR CODE:", err.code);
+        console.error("ERROR MESSAGE:", err.message);
+        console.error("FULL ERROR OBJECT:", err);
+        console.error("---!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! ---");
         setError("لم نتمكن من جلب الرسائل. قد تكون هناك مشكلة في الاتصال بالخادم.");
         setTestimonials([]);
       } finally {
         setIsLoading(false);
+        console.log('--- Step 8: Finished fetch attempt. ---');
       }
     };
 
@@ -58,14 +82,16 @@ export default function TestimonialsPage() {
       return;
     }
     setIsSubmitting(true);
+    console.log('--- SUBMIT: Attempting to add new testimonial. ---');
 
     try {
-      await addDoc(collection(firestore, 'testimonials'), {
+      const docRef = await addDoc(collection(firestore, 'testimonials'), {
         name,
         message,
         status: 'pending',
         createdAt: serverTimestamp(),
       });
+      console.log('--- SUBMIT: Successfully added document with ID:', docRef.id);
 
       toast({
         title: "تم الإرسال بنجاح!",
@@ -76,8 +102,12 @@ export default function TestimonialsPage() {
       setMessage('');
       formRef.current?.reset();
 
-    } catch (err) {
-      console.error("Submission error:", err);
+    } catch (err: any) {
+      console.error("---!!!!!!!!!! FIRESTORE SUBMIT ERROR !!!!!!!!!! ---");
+      console.error("ERROR CODE:", err.code);
+      console.error("ERROR MESSAGE:", err.message);
+      console.error("FULL ERROR OBJECT:", err);
+      console.error("---!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! ---");
       toast({
         variant: "destructive",
         title: "خطأ في الإرسال",
@@ -85,6 +115,7 @@ export default function TestimonialsPage() {
       });
     } finally {
       setIsSubmitting(false);
+      console.log('--- SUBMIT: Finished submission attempt. ---');
     }
   };
 
