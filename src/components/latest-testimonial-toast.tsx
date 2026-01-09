@@ -42,7 +42,17 @@ export default function LatestTestimonialToast() {
     fetchLatestTestimonial();
   }, []);
 
-  if (!testimonial || !isVisible) {
+  useEffect(() => {
+    if (isVisible) {
+      const timer = setTimeout(() => {
+        setIsVisible(false);
+      }, 3000); // Hide after 3 seconds
+
+      return () => clearTimeout(timer);
+    }
+  }, [isVisible]);
+
+  if (!testimonial) {
     return null;
   }
 
@@ -83,3 +93,4 @@ export default function LatestTestimonialToast() {
     </div>
   );
 }
+
