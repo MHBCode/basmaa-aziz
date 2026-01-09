@@ -40,7 +40,7 @@ const navItems = [
     },
     {
         href: '/testimonials',
-        label: 'رسائل الاصدقاء',
+        label: 'قالو عن عبد العزيز',
         icon: Star,
         cardColor: 'bg-yellow-500/[.45] hover:bg-yellow-500/[.55] border-yellow-500/20',
         iconColor: 'bg-yellow-500/20 text-yellow-500'

@@ -112,7 +112,7 @@ export default function TestimonialsPage() {
       )}
 
       <PageHeader
-        title="رسائل الأصدقاء"
+        title="قالو عن عبد العزيز"
         description="اقرأ الرسائل التي تركها الأصدقاء والزوار، واترك بصمتك الخاصة."
       />
 

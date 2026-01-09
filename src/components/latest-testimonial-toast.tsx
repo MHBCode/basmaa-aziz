@@ -80,7 +80,7 @@ export default function LatestTestimonialToast() {
                             <Star className="h-6 w-6" />
                         </div>
                         <div className="pr-4">
-                            <p className="font-bold text-foreground font-headline">أحدث رسالة من الأصدقاء</p>
+                            <p className="font-bold text-foreground font-headline">أحدث رسالة</p>
                             <p className="text-sm text-muted-foreground mt-1">
                                 <span className='font-semibold text-foreground/90'>{testimonial.name}:</span> {testimonial.message.substring(0, 70)}...
                             </p>
