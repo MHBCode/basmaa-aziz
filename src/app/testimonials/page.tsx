@@ -109,6 +109,7 @@ export default function TestimonialsPage() {
           "X-Api-Key": API_KEY,
         },
         body: JSON.stringify(payload),
+        cache: 'no-store',
       });
   
       console.log(`[${traceId}] Proxy response status=`, response.status, response.statusText);
