@@ -45,18 +45,19 @@ service cloud.firestore {
      */
     match /testimonials/{testimonialId} {
       // Anyone can read testimonials that are approved
-      allow get, list: where resource.data.status == 'approved';
+      allow get, list: if resource.data.status == 'approved';
 
       // Anyone can create a testimonial, but its status must be 'pending'
+      // and the data must be valid.
       allow create: if request.resource.data.status == 'pending'
                     && request.resource.data.name is string
                     && request.resource.data.name.size() > 0 && request.resource.data.name.size() < 81
                     && request.resource.data.message is string
-                    && request.resource.data.message.size() > 0 && request.resource.data.message.size() < 2001;
+                    && request.resource.data.message.size() > 0 && request.resource.data.message.size() < 2001
+                    && request.resource.data.createdAt == request.time;
       
       // Only admins can update (e.g., approve) or delete testimonials.
-      // This rule assumes an admin-checking function; for simplicity, we'll restrict it.
-      // In a real app, you'd have an `isAdmin()` function.
+      // For simplicity, this is currently locked down.
       allow update, delete: if false; 
     }
 

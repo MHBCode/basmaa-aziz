@@ -25,25 +25,25 @@ export default function TestimonialsPage() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
 
-  const fetchTestimonials = async () => {
-    try {
-      setIsLoading(true);
-      setError(null);
-      const testimonialsCol = collection(firestore, 'testimonials');
-      const q = query(testimonialsCol, where('status', '==', 'approved'), orderBy('createdAt', 'desc'));
-      const testimonialSnapshot = await getDocs(q);
-      const testimonialList = testimonialSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Testimonial));
-      setTestimonials(testimonialList);
-    } catch (error) {
-      console.error("Failed to fetch testimonials:", error);
-      setError("لم نتمكن من جلب الرسائل. قد تكون هناك مشكلة في الاتصال بالخادم.");
-      setTestimonials([]);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const testimonialsCol = collection(firestore, 'testimonials');
+        const q = query(testimonialsCol, where('status', '==', 'approved'), orderBy('createdAt', 'desc'));
+        const testimonialSnapshot = await getDocs(q);
+        const testimonialList = testimonialSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Testimonial));
+        setTestimonials(testimonialList);
+      } catch (err) {
+        console.error("Failed to fetch testimonials:", err);
+        setError("لم نتمكن من جلب الرسائل. قد تكون هناك مشكلة في الاتصال بالخادم.");
+        setTestimonials([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
     fetchTestimonials();
   }, []);
 
@@ -76,12 +76,12 @@ export default function TestimonialsPage() {
       setMessage('');
       formRef.current?.reset();
 
-    } catch (error) {
-      console.error("Submission error:", error);
+    } catch (err) {
+      console.error("Submission error:", err);
       toast({
         variant: "destructive",
         title: "خطأ في الإرسال",
-        description: "حدث خطأ غير متوقع أثناء إرسال رسالتك.",
+        description: "حدث خطأ غير متوقع أثناء إرسال رسالتك. الرجاء المحاولة مرة أخرى.",
       });
     } finally {
       setIsSubmitting(false);
@@ -108,8 +108,8 @@ export default function TestimonialsPage() {
       )}
 
       <PageHeader
-        title="ماذا يقولون عن عبدالعزيز"
-        description="اقرأ الرسائل التي تركها الأصدقاء والزوار."
+        title="رسائل الأصدقاء"
+        description="اقرأ الرسائل التي تركها الأصدقاء والزوار، واترك بصمتك الخاصة."
       />
 
       <div className="max-w-4xl mx-auto mt-12">
@@ -134,11 +134,12 @@ export default function TestimonialsPage() {
       </div>
 
       <div className="max-w-4xl mx-auto mt-16">
-        <Card className="bg-gray-50 border-gray-200 shadow-lg">
+        <Card className="shadow-lg">
           <CardContent className="p-8">
+            <h3 className="text-2xl font-bold text-center mb-6 font-headline text-primary">أضف رسالتك</h3>
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <label htmlFor="name" className="block text-sm font-medium text-muted-foreground text-right">الاسم</label>
+                <label htmlFor="name" className="block text-sm font-medium text-right text-muted-foreground">الاسم</label>
                 <Input
                   id="name"
                   name="name"
@@ -146,11 +147,12 @@ export default function TestimonialsPage() {
                   onChange={(e) => setName(e.target.value)}
                   maxLength={80}
                   required
-                  className="bg-white"
+                  placeholder="اسمك الكريم"
+                  className="bg-background"
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="message" className="block text-sm font-medium text-muted-foreground text-right">الرسالة</label>
+                <label htmlFor="message" className="block text-sm font-medium text-right text-muted-foreground">الرسالة</label>
                 <Textarea
                   id="message"
                   name="message"
@@ -159,12 +161,13 @@ export default function TestimonialsPage() {
                   maxLength={2000}
                   required
                   rows={5}
-                  className="bg-white"
+                  placeholder="اكتب رسالتك هنا..."
+                  className="bg-background"
                 />
               </div>
               <Button type="submit" disabled={isSubmitting} className="w-full text-lg" size="lg">
-                {isSubmitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
-                <span>{isSubmitting ? 'جاري الإرسال...' : 'إرسال'}</span>
+                {isSubmitting ? <Loader2 className="ml-2 h-5 w-5 animate-spin" /> : <Send className="ml-2 h-5 w-5" />}
+                <span>{isSubmitting ? 'جاري الإرسال...' : 'إرسال الرسالة'}</span>
               </Button>
             </form>
           </CardContent>
