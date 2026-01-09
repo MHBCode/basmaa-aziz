@@ -19,7 +19,7 @@ type Testimonial = {
 
 // The direct URL to your Google Apps Script
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxVNGeSWkTnmoOdtsw6QoNYe9555JeTDO_Be1KJ9C7zfU-62Ya0xwQPzOZyfEjd5w4y/exec';
-const API_KEY = '7fa82a77-29c4-4dba-a831-9ecdee5bebfa'; // This will now be sent in the form data
+const API_KEY = '7fa82a77-29c4-4dba-a831-9ecdee5bebfa'; 
 
 export default function TestimonialsPage() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -31,7 +31,7 @@ export default function TestimonialsPage() {
   const fetchTestimonials = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch(SCRIPT_URL);
+      const response = await fetch(SCRIPT_URL, { cache: 'no-store' });
       const result = await response.json();
       
       if (result.ok && Array.isArray(result.data)) {
@@ -66,14 +66,14 @@ export default function TestimonialsPage() {
     setIsSubmitting(true);
     
     const formData = new FormData(formRef.current);
-    // Manually append the API key as it's not a form field
     formData.append('apiKey', API_KEY);
 
     try {
+      // Direct submission to Google Script using FormData
       const response = await fetch(SCRIPT_URL, {
         method: "POST",
         body: formData,
-        mode: 'no-cors', // Important for cross-origin requests that don't need to read the response
+        mode: 'no-cors', // Important for this submission method
       });
 
       toast({
@@ -83,11 +83,10 @@ export default function TestimonialsPage() {
       
       formRef.current.reset();
       
-      // We can't know for sure if it was successful with no-cors,
-      // but we optimistically refetch
+      // Optimistically refetch after a short delay
       setTimeout(() => {
         fetchTestimonials();
-      }, 1000);
+      }, 1500);
 
     } catch (error) {
       console.error("Submission error:", error);
