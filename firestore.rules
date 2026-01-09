@@ -44,11 +44,10 @@ service cloud.firestore {
      * @description Testimonials collection with specific access rules.
      */
     match /testimonials/{testimonialId} {
-      // Anyone can read testimonials that are approved
+      // Allow public read access only for documents where the status is 'approved'
       allow get, list: if resource.data.status == 'approved';
 
-      // Anyone can create a testimonial, but its status must be 'pending'
-      // and the data must be valid.
+      // Allow anyone to create a testimonial if it meets the criteria.
       allow create: if request.resource.data.status == 'pending'
                     && request.resource.data.name is string
                     && request.resource.data.name.size() > 0 && request.resource.data.name.size() < 81
@@ -56,9 +55,8 @@ service cloud.firestore {
                     && request.resource.data.message.size() > 0 && request.resource.data.message.size() < 2001
                     && request.resource.data.createdAt == request.time;
       
-      // Only admins can update (e.g., approve) or delete testimonials.
-      // For simplicity, this is currently locked down.
-      allow update, delete: if false; 
+      // No one can update or delete testimonials through the client.
+      allow update, delete: if false;
     }
 
     /**
