@@ -42,6 +42,12 @@ export default function TestimonialsPage() {
   
       console.log(`[${traceId}] Proxy response status=`, response.status, response.statusText);
   
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`[${traceId}] Received non-ok response from proxy:`, errorText);
+        throw new Error(`Server responded with ${response.status}: ${errorText}`);
+      }
+
       const result = await response.json();
       console.log(`[${traceId}] Parsed proxy result:`, result);
   
@@ -58,7 +64,7 @@ export default function TestimonialsPage() {
         setTestimonials([]);
       }
     } catch (error: any) {
-      console.error("Failed to fetch testimonials:", error);
+      console.error(`[${traceId}] Failed to fetch testimonials:`, error);
       toast({
         variant: "destructive",
         title: "خطأ في التحميل",
@@ -106,7 +112,13 @@ export default function TestimonialsPage() {
       });
   
       console.log(`[${traceId}] Proxy response status=`, response.status, response.statusText);
-  
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error(`[${traceId}] Received non-ok response from proxy on POST:`, errorText);
+        throw new Error(`Server responded with ${response.status}: ${errorText}`);
+      }
+
       const result = await response.json();
       console.log(`[${traceId}] Parsed proxy result:`, result);
   
