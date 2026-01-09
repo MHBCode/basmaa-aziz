@@ -43,9 +43,9 @@ export default function TestimonialsPage() {
       console.log(`[${traceId}] Proxy response status=`, response.status, response.statusText);
   
       if (!response.ok) {
-        const errorText = await response.text();
-        console.error(`[${traceId}] Received non-ok response from proxy:`, errorText);
-        throw new Error(`Server responded with ${response.status}: ${errorText}`);
+        const errorData = await response.json().catch(() => ({ error: 'Failed to parse error response from server.' }));
+        console.error(`[${traceId}] Received non-ok response from proxy:`, errorData);
+        throw new Error(`Server responded with ${response.status}: ${errorData.error}`);
       }
 
       const result = await response.json();
@@ -114,9 +114,9 @@ export default function TestimonialsPage() {
       console.log(`[${traceId}] Proxy response status=`, response.status, response.statusText);
       
       if (!response.ok) {
-        const errorText = await response.text();
-        console.error(`[${traceId}] Received non-ok response from proxy on POST:`, errorText);
-        throw new Error(`Server responded with ${response.status}: ${errorText}`);
+        const errorData = await response.json().catch(() => ({ error: 'Failed to parse error response from server.' }));
+        console.error(`[${traceId}] Received non-ok response from proxy on POST:`, errorData);
+        throw new Error(`Server responded with ${response.status}: ${errorData.error}`);
       }
 
       const result = await response.json();

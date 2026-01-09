@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
     const response = await fetch(SCRIPT_URL, {
       method: 'GET',
       cache: 'no-store',
-      redirect: 'follow',
+      redirect: 'follow', // Explicitly follow redirects
     });
 
     console.log(`[${traceId}] Google Script response status:`, response.status, response.statusText);
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
         'X-Api-Key': apiKey || '',
       },
       body: JSON.stringify(body),
-      redirect: 'follow',
+      redirect: 'follow', // Explicitly follow redirects
     });
 
     console.log(`[${traceId}] Google Script response status:`, response.status, response.statusText);
