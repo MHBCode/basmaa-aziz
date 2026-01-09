@@ -48,8 +48,8 @@ export default function LatestTestimonialToast() {
 
   return (
     <div className={cn(
-      "fixed bottom-4 sm:bottom-6 right-4 sm:right-6 w-[calc(100%-2rem)] sm:max-w-sm z-50 transition-all duration-500",
-      isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+      "fixed bottom-4 sm:bottom-6 right-4 sm:right-6 w-[calc(100%-2rem)] sm:max-w-sm z-50 transition-all duration-500 ease-in-out",
+      isVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
     )}>
         <Card className="shadow-2xl bg-card/80 backdrop-blur-md border-primary/20">
              <button
@@ -79,3 +79,4 @@ export default function LatestTestimonialToast() {
     </div>
   );
 }
+
