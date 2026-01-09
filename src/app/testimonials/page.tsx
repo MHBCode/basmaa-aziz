@@ -27,44 +27,30 @@ export default function TestimonialsPage() {
 
   useEffect(() => {
     const fetchTestimonials = async () => {
-      console.log('--- Step 1: Starting to fetch testimonials ---');
       setIsLoading(true);
       setError(null);
       try {
         const testimonialsCol = collection(firestore, 'testimonials');
-        console.log('--- Step 2: Created collection reference ---', testimonialsCol);
-        
         const q = query(testimonialsCol, where('status', '==', 'approved'), orderBy('createdAt', 'desc'));
-        console.log('--- Step 3: Created query ---', q);
 
-        console.log('--- Step 4: Attempting to get documents from Firestore... ---');
         const testimonialSnapshot = await getDocs(q);
-        console.log('--- Step 5: Successfully received response from Firestore ---');
         
-        console.log(`--- Step 6: Found ${testimonialSnapshot.docs.length} documents. ---`);
-        if (testimonialSnapshot.empty) {
-          console.log('--- Firestore query returned no approved testimonials. ---');
-        }
-
         const testimonialList = testimonialSnapshot.docs.map(doc => {
-          console.log('--- Processing doc:', doc.id, doc.data());
           return { id: doc.id, ...doc.data() } as Testimonial;
         });
 
         setTestimonials(testimonialList);
-        console.log('--- Step 7: Successfully set testimonials in state. ---');
 
       } catch (err: any) {
-        console.error("---!!!!!!!!!! FIRESTORE FETCH ERROR !!!!!!!!!! ---");
-        console.error("ERROR CODE:", err.code);
-        console.error("ERROR MESSAGE:", err.message);
-        console.error("FULL ERROR OBJECT:", err);
-        console.error("---!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! ---");
-        setError("لم نتمكن من جلب الرسائل. قد تكون هناك مشكلة في الاتصال بالخادم.");
+        console.error("FIRESTORE FETCH ERROR:", err);
+        if (err.code === 'failed-precondition') {
+             setError("The database query failed because of a missing index. Please create the required index in your Firebase console. The link to create it can be found in your browser's developer console logs.");
+        } else {
+             setError("We could not fetch the messages. There might be a problem with the server connection.");
+        }
         setTestimonials([]);
       } finally {
         setIsLoading(false);
-        console.log('--- Step 8: Finished fetch attempt. ---');
       }
     };
 
@@ -76,26 +62,24 @@ export default function TestimonialsPage() {
     if (!name.trim() || !message.trim()) {
       toast({
         variant: "destructive",
-        title: "خطأ",
-        description: "الرجاء تعبئة جميع الحقول.",
+        title: "Error",
+        description: "Please fill out all fields.",
       });
       return;
     }
     setIsSubmitting(true);
-    console.log('--- SUBMIT: Attempting to add new testimonial. ---');
 
     try {
-      const docRef = await addDoc(collection(firestore, 'testimonials'), {
+      await addDoc(collection(firestore, 'testimonials'), {
         name,
         message,
         status: 'pending',
         createdAt: serverTimestamp(),
       });
-      console.log('--- SUBMIT: Successfully added document with ID:', docRef.id);
 
       toast({
-        title: "تم الإرسال بنجاح!",
-        description: "شكراً لك على رسالتك. ستظهر بعد المراجعة.",
+        title: "Successfully submitted!",
+        description: "Thank you for your message. It will appear after it has been reviewed.",
       });
       
       setName('');
@@ -103,19 +87,14 @@ export default function TestimonialsPage() {
       formRef.current?.reset();
 
     } catch (err: any) {
-      console.error("---!!!!!!!!!! FIRESTORE SUBMIT ERROR !!!!!!!!!! ---");
-      console.error("ERROR CODE:", err.code);
-      console.error("ERROR MESSAGE:", err.message);
-      console.error("FULL ERROR OBJECT:", err);
-      console.error("---!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! ---");
+      console.error("FIRESTORE SUBMIT ERROR:", err);
       toast({
         variant: "destructive",
-        title: "خطأ في الإرسال",
-        description: "حدث خطأ غير متوقع أثناء إرسال رسالتك. الرجاء المحاولة مرة أخرى.",
+        title: "Submission Error",
+        description: "An unexpected error occurred while submitting your message. Please try again.",
       });
     } finally {
       setIsSubmitting(false);
-      console.log('--- SUBMIT: Finished submission attempt. ---');
     }
   };
 
@@ -125,7 +104,7 @@ export default function TestimonialsPage() {
         <Button asChild variant="outline">
           <Link href="/">
             <Home className="h-4 w-4 ml-2" />
-            <span>الرئيسية</span>
+            <span>Home</span>
           </Link>
         </Button>
       </div>
@@ -133,14 +112,14 @@ export default function TestimonialsPage() {
        {error && (
         <Alert variant="destructive" className="max-w-4xl mx-auto mb-8">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>خطأ في تحميل الرسائل</AlertTitle>
+          <AlertTitle>Error Loading Messages</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
 
       <PageHeader
-        title="رسائل الأصدقاء"
-        description="اقرأ الرسائل التي تركها الأصدقاء والزوار، واترك بصمتك الخاصة."
+        title="Friend's Messages"
+        description="Read messages left by friends and visitors, and leave your own mark."
       />
 
       <div className="max-w-4xl mx-auto mt-12">
@@ -160,17 +139,17 @@ export default function TestimonialsPage() {
             ))}
           </div>
         ) : (
-          !error && <p className="text-center text-muted-foreground">لا توجد رسائل بعد. كن أول من يكتب رسالة!</p>
+          !error && <p className="text-center text-muted-foreground">No messages yet. Be the first to write one!</p>
         )}
       </div>
 
       <div className="max-w-4xl mx-auto mt-16">
         <Card className="shadow-lg">
           <CardContent className="p-8">
-            <h3 className="text-2xl font-bold text-center mb-6 font-headline text-primary">أضف رسالتك</h3>
+            <h3 className="text-2xl font-bold text-center mb-6 font-headline text-primary">Add Your Message</h3>
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <label htmlFor="name" className="block text-sm font-medium text-right text-muted-foreground">الاسم</label>
+                <label htmlFor="name" className="block text-sm font-medium text-right text-muted-foreground">Name</label>
                 <Input
                   id="name"
                   name="name"
@@ -178,12 +157,12 @@ export default function TestimonialsPage() {
                   onChange={(e) => setName(e.target.value)}
                   maxLength={80}
                   required
-                  placeholder="اسمك الكريم"
+                  placeholder="Your name"
                   className="bg-background"
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="message" className="block text-sm font-medium text-right text-muted-foreground">الرسالة</label>
+                <label htmlFor="message" className="block text-sm font-medium text-right text-muted-foreground">Message</label>
                 <Textarea
                   id="message"
                   name="message"
@@ -192,13 +171,13 @@ export default function TestimonialsPage() {
                   maxLength={2000}
                   required
                   rows={5}
-                  placeholder="اكتب رسالتك هنا..."
+                  placeholder="Write your message here..."
                   className="bg-background"
                 />
               </div>
               <Button type="submit" disabled={isSubmitting} className="w-full text-lg" size="lg">
                 {isSubmitting ? <Loader2 className="ml-2 h-5 w-5 animate-spin" /> : <Send className="ml-2 h-5 w-5" />}
-                <span>{isSubmitting ? 'جاري الإرسال...' : 'إرسال الرسالة'}</span>
+                <span>{isSubmitting ? 'Submitting...' : 'Send Message'}</span>
               </Button>
             </form>
           </CardContent>
