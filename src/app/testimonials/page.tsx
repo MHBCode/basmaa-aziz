@@ -71,7 +71,6 @@ export default function TestimonialsPage() {
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
-        mode: 'no-cors',
         headers: {
           'Content-Type': 'application/json',
           'X-Api-Key': API_KEY,
@@ -79,16 +78,18 @@ export default function TestimonialsPage() {
         body: JSON.stringify({ name, message }),
       });
       
-      // Since mode is 'no-cors', we can't read the response body.
-      // We will assume success if the request doesn't throw an error.
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ message: 'An unknown error occurred.' }));
+        throw new Error(errorData.message || `Request failed with status ${response.status}`);
+      }
+
       toast({
         title: "تم الإرسال بنجاح!",
         description: "شكراً لك على رسالتك. ستظهر بعد المراجعة.",
       });
       setName('');
       setMessage('');
-      // Optimistically add to list or just wait for next full refresh
-      setTimeout(() => fetchTestimonials(), 2000); // Re-fetch after a short delay
+      setTimeout(() => fetchTestimonials(), 2000);
 
     } catch (error: any) {
       console.error("Failed to submit testimonial:", error);
