@@ -49,7 +49,7 @@ export default function LatestTestimonialToast() {
   return (
     <div className={cn(
       "fixed bottom-4 sm:bottom-6 right-4 sm:right-6 w-[calc(100%-2rem)] sm:max-w-sm z-50 transition-all duration-500 ease-in-out",
-      isVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
+      isVisible ? 'translate-x-0 opacity-100' : 'translate-x-[110%] opacity-0'
     )}>
         <Card className="shadow-2xl bg-card/80 backdrop-blur-md border-primary/20">
              <button
@@ -65,13 +65,13 @@ export default function LatestTestimonialToast() {
             </button>
              <Link href="/testimonials">
                 <CardContent className="p-4">
-                    <div className="flex items-start gap-4">
-                        <div className="bg-yellow-500/20 text-yellow-500 p-2 rounded-full mt-1">
+                    <div className="flex items-center gap-4">
+                        <div className="bg-yellow-500/20 text-yellow-500 p-2 rounded-full">
                             <Star className="h-6 w-6" />
                         </div>
-                        <div>
+                        <div className="pr-4">
                             <p className="font-bold text-foreground font-headline">أحدث رسالة من الأصدقاء</p>
-                            <p className="text-sm text-muted-foreground mt-1 pr-4">
+                            <p className="text-sm text-muted-foreground mt-1">
                                 <span className='font-semibold text-foreground/90'>{testimonial.name}:</span> {testimonial.message.substring(0, 70)}...
                             </p>
                              <p className="text-xs text-primary mt-2 font-semibold">اضغط لعرض المزيد</p>
