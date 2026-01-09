@@ -1,10 +1,9 @@
-
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
-import { Home, Loader2, Send, AlertCircle } from "lucide-react";
+import { Home, Loader2, Send, AlertCircle, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -15,6 +14,28 @@ import { firestore } from '@/lib/firebase';
 import type { Comment as Testimonial } from '@/lib/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
+function MissingIndexError({ url }: { url: string }) {
+    return (
+        <Alert variant="destructive" className="max-w-4xl mx-auto mb-8">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>Action Required: Create Firestore Index</AlertTitle>
+          <AlertDescription>
+            <p className="mb-4">
+              To fetch testimonials, a specific database index must be created in your Firebase project. This is a one-time setup.
+            </p>
+            <Button asChild>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="ml-2 h-4 w-4" />
+                Click here to create the index
+              </a>
+            </Button>
+            <p className="mt-4 text-sm">After creating the index, it may take a few minutes to become active. Please refresh this page after a few minutes.</p>
+          </AlertDescription>
+        </Alert>
+    );
+}
+
+
 export default function TestimonialsPage() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -24,11 +45,14 @@ export default function TestimonialsPage() {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [indexCreationUrl, setIndexCreationUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchTestimonials = async () => {
       setIsLoading(true);
       setError(null);
+      setIndexCreationUrl(null);
+      
       try {
         const testimonialsCol = collection(firestore, 'testimonials');
         const q = query(testimonialsCol, where('status', '==', 'approved'), orderBy('createdAt', 'desc'));
@@ -42,12 +66,15 @@ export default function TestimonialsPage() {
         setTestimonials(testimonialList);
 
       } catch (err: any) {
-        console.error("FIRESTORE FETCH ERROR:", err);
-        if (err.code === 'failed-precondition') {
-             setError("The database query failed because of a missing index. Please create the required index in your Firebase console. The link to create it can be found in your browser's developer console logs.");
-        } else {
-             setError("We could not fetch the messages. There might be a problem with the server connection.");
+        if (err.code === 'failed-precondition' && err.message.includes('https://')) {
+            const urlMatch = err.message.match(/(https?:\/\/[^\s]+)/);
+            if (urlMatch) {
+                setIndexCreationUrl(urlMatch[0]);
+                setError("A database index is required."); // Set a generic error as the UI is handled by indexCreationUrl
+                return;
+            }
         }
+        setError("We could not fetch the messages. There might be a problem with the server connection.");
         setTestimonials([]);
       } finally {
         setIsLoading(false);
@@ -62,8 +89,8 @@ export default function TestimonialsPage() {
     if (!name.trim() || !message.trim()) {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Please fill out all fields.",
+        title: "خطأ",
+        description: "الرجاء تعبئة جميع الحقول.",
       });
       return;
     }
@@ -78,8 +105,8 @@ export default function TestimonialsPage() {
       });
 
       toast({
-        title: "Successfully submitted!",
-        description: "Thank you for your message. It will appear after it has been reviewed.",
+        title: "تم الإرسال بنجاح!",
+        description: "شكراً لرسالتك. ستظهر بعد المراجعة.",
       });
       
       setName('');
@@ -90,8 +117,8 @@ export default function TestimonialsPage() {
       console.error("FIRESTORE SUBMIT ERROR:", err);
       toast({
         variant: "destructive",
-        title: "Submission Error",
-        description: "An unexpected error occurred while submitting your message. Please try again.",
+        title: "خطأ في الإرسال",
+        description: "حدث خطأ غير متوقع أثناء إرسال رسالتك. الرجاء المحاولة مرة أخرى.",
       });
     } finally {
       setIsSubmitting(false);
@@ -104,22 +131,24 @@ export default function TestimonialsPage() {
         <Button asChild variant="outline">
           <Link href="/">
             <Home className="h-4 w-4 ml-2" />
-            <span>Home</span>
+            <span>الرئيسية</span>
           </Link>
         </Button>
       </div>
 
-       {error && (
+       {indexCreationUrl && <MissingIndexError url={indexCreationUrl} />}
+
+       {error && !indexCreationUrl && (
         <Alert variant="destructive" className="max-w-4xl mx-auto mb-8">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>Error Loading Messages</AlertTitle>
+          <AlertTitle>خطأ في تحميل الرسائل</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
 
       <PageHeader
-        title="Friend's Messages"
-        description="Read messages left by friends and visitors, and leave your own mark."
+        title="رسائل الأصدقاء"
+        description="اقرأ الرسائل التي تركها الأصدقاء والزوار، واترك بصمتك الخاصة."
       />
 
       <div className="max-w-4xl mx-auto mt-12">
@@ -139,17 +168,17 @@ export default function TestimonialsPage() {
             ))}
           </div>
         ) : (
-          !error && <p className="text-center text-muted-foreground">No messages yet. Be the first to write one!</p>
+          !error && <p className="text-center text-muted-foreground">لا توجد رسائل بعد. كن أول من يكتب واحدة!</p>
         )}
       </div>
 
       <div className="max-w-4xl mx-auto mt-16">
         <Card className="shadow-lg">
           <CardContent className="p-8">
-            <h3 className="text-2xl font-bold text-center mb-6 font-headline text-primary">Add Your Message</h3>
+            <h3 className="text-2xl font-bold text-center mb-6 font-headline text-primary">أضف رسالتك</h3>
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <label htmlFor="name" className="block text-sm font-medium text-right text-muted-foreground">Name</label>
+                <label htmlFor="name" className="block text-sm font-medium text-right text-muted-foreground">الاسم</label>
                 <Input
                   id="name"
                   name="name"
@@ -157,12 +186,12 @@ export default function TestimonialsPage() {
                   onChange={(e) => setName(e.target.value)}
                   maxLength={80}
                   required
-                  placeholder="Your name"
+                  placeholder="اسمك الكريم"
                   className="bg-background"
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="message" className="block text-sm font-medium text-right text-muted-foreground">Message</label>
+                <label htmlFor="message" className="block text-sm font-medium text-right text-muted-foreground">الرسالة</label>
                 <Textarea
                   id="message"
                   name="message"
@@ -171,13 +200,13 @@ export default function TestimonialsPage() {
                   maxLength={2000}
                   required
                   rows={5}
-                  placeholder="Write your message here..."
+                  placeholder="اكتب رسالتك هنا..."
                   className="bg-background"
                 />
               </div>
               <Button type="submit" disabled={isSubmitting} className="w-full text-lg" size="lg">
                 {isSubmitting ? <Loader2 className="ml-2 h-5 w-5 animate-spin" /> : <Send className="ml-2 h-5 w-5" />}
-                <span>{isSubmitting ? 'Submitting...' : 'Send Message'}</span>
+                <span>{isSubmitting ? 'جارٍ الإرسال...' : 'أرسل الرسالة'}</span>
               </Button>
             </form>
           </CardContent>
