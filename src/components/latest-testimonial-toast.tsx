@@ -27,13 +27,15 @@ export default function LatestTestimonialToast() {
         const testimonialSnapshot = await getDocs(q);
 
         if (!testimonialSnapshot.empty) {
-          const latest = testimonialSnapshot.docs[0].data() as Testimonial;
+          const latest = { id: testimonialSnapshot.docs[0].id, ...testimonialSnapshot.docs[0].data() } as Testimonial;
           setTestimonial(latest);
           // Add a delay before showing the toast to make it less intrusive
           setTimeout(() => setIsVisible(true), 2000);
         }
       } catch (error) {
-        console.error("Error fetching latest testimonial:", error);
+        // It's okay if this fails, we just won't show the toast.
+        // Console logging for debugging purposes.
+        console.error("Could not fetch latest testimonial for toast:", error);
       }
     };
 
