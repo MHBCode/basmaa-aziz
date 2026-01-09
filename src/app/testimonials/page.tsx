@@ -125,4 +125,90 @@ export default function TestimonialsPage() {
       // Immediately refresh list
       fetchTestimonials();
   
-    } catch (error: any
+    } catch (error: any) {
+      console.error(`[${traceId}] Failed to submit testimonial:`, error);
+      toast({
+        variant: "destructive",
+        title: "خطأ في الإرسال",
+        description: error.message || "لم نتمكن من إرسال رسالتك. الرجاء المحاولة مرة أخرى.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="container py-12 md:py-16">
+      <div className="flex justify-center mb-8">
+        <Button asChild variant="outline">
+          <Link href="/">
+            <Home className="h-4 w-4 ml-2" />
+            <span>الرئيسية</span>
+          </Link>
+        </Button>
+      </div>
+
+      <PageHeader
+        title="ماذا يقولون عن عبدالعزيز"
+        description="اقرأ الرسائل التي تركها الأصدقاء والزوار."
+      />
+
+      <div className="max-w-4xl mx-auto mt-12">
+        {isLoading ? (
+          <div className="flex justify-center items-center py-10">
+            <Loader2 className="h-10 w-10 animate-spin text-primary" />
+          </div>
+        ) : testimonials.length > 0 ? (
+          <div className="space-y-6">
+            {testimonials.map((testimonial, index) => (
+              <Card key={index} className="bg-card/80">
+                <CardContent className="p-6">
+                  <p className="font-bold text-lg text-primary">{testimonial.name}</p>
+                  <p className="mt-2 text-foreground/80 whitespace-pre-wrap">{testimonial.message}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-muted-foreground">لا توجد رسائل بعد. كن أول من يكتب رسالة!</p>
+        )}
+      </div>
+
+      <div className="max-w-4xl mx-auto mt-16">
+        <Card>
+          <CardContent className="p-8">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="space-y-2">
+                <label htmlFor="name" className="block text-sm font-medium text-foreground">الاسم</label>
+                <Input
+                  id="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  maxLength={80}
+                  required
+                  className="bg-background"
+                />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="message" className="block text-sm font-medium text-foreground">الرسالة</label>
+                <Textarea
+                  id="message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  maxLength={2000}
+                  required
+                  rows={5}
+                  className="bg-background"
+                />
+              </div>
+              <Button type="submit" disabled={isSubmitting} className="w-full">
+                {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                <span>{isSubmitting ? 'جاري الإرسال...' : 'إرسال'}</span>
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
