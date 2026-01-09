@@ -43,9 +43,15 @@ export default function TestimonialsPage() {
       console.log(`[${traceId}] Proxy response status=`, response.status, response.statusText);
   
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ error: 'Failed to parse error response from server.' }));
+        const errorText = await response.text();
+        let errorData;
+        try {
+            errorData = JSON.parse(errorText);
+        } catch (e) {
+            errorData = { error: 'Failed to parse error response from server.', details: errorText };
+        }
         console.error(`[${traceId}] Received non-ok response from proxy:`, errorData);
-        throw new Error(`Server responded with ${response.status}: ${errorData.error}`);
+        throw new Error(`Server responded with ${response.status}: ${errorData.error || 'Unknown server error.'}`);
       }
 
       const result = await response.json();
@@ -67,8 +73,8 @@ export default function TestimonialsPage() {
       console.error(`[${traceId}] Failed to fetch testimonials:`, error);
       toast({
         variant: "destructive",
-        title: "خطأ في التحميل",
-        description: error.message || "لم نتمكن من تحميل الرسائل. الرجاء المحاولة مرة أخرى.",
+        title: "خطأ في تحميل الرسائل",
+        description: "لم نتمكن من الاتصال بالخادم. الرجاء المحاولة مرة أخرى لاحقًا.",
       });
     } finally {
       setIsLoading(false);
@@ -115,9 +121,15 @@ export default function TestimonialsPage() {
       console.log(`[${traceId}] Proxy response status=`, response.status, response.statusText);
       
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ error: 'Failed to parse error response from server.' }));
+        const errorText = await response.text();
+        let errorData;
+        try {
+            errorData = JSON.parse(errorText);
+        } catch (e) {
+            errorData = { error: 'Failed to parse error response from server.', details: errorText };
+        }
         console.error(`[${traceId}] Received non-ok response from proxy on POST:`, errorData);
-        throw new Error(`Server responded with ${response.status}: ${errorData.error}`);
+        throw new Error(`Server responded with ${response.status}: ${errorData.error || 'Unknown server error.'}`);
       }
 
       const result = await response.json();
@@ -143,7 +155,7 @@ export default function TestimonialsPage() {
       toast({
         variant: "destructive",
         title: "خطأ في الإرسال",
-        description: error.message || "لم نتمكن من إرسال رسالتك. الرجاء المحاولة مرة أخرى.",
+        description: "لم نتمكن من إرسال رسالتك. الرجاء المحاولة مرة أخرى لاحقًا.",
       });
     } finally {
       setIsSubmitting(false);
