@@ -1,9 +1,10 @@
+
 'use client';
 
 import Link from "next/link";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, Brush, Feather, User, Loader2 } from "lucide-react";
+import { BookOpen, Brush, Feather, User, Loader2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import React, { useState } from "react";
 
@@ -35,6 +36,13 @@ const navItems = [
         icon: User,
         cardColor: 'bg-pink-500/[.45] hover:bg-pink-500/[.55] border-pink-500/20',
         iconColor: 'bg-pink-500/20 text-pink-500'
+    },
+    {
+        href: '/testimonials',
+        label: 'يقولون عن عبد العزيز',
+        icon: Star,
+        cardColor: 'bg-yellow-500/[.45] hover:bg-yellow-500/[.55] border-yellow-500/20',
+        iconColor: 'bg-yellow-500/20 text-yellow-500'
     }
 ];
 
@@ -51,8 +59,8 @@ export default function Home() {
             playsInline
             className="w-full h-full object-cover"
             onCanPlay={() => setIsVideoLoading(false)}
+            src="/azeez v3.mp4"
         >
-            <source src="/azeez%20v3.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/50"></div>
       </div>
@@ -97,7 +105,7 @@ export default function Home() {
                         </p>
                     </div>
                     
-                    <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+                    <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 max-w-7xl mx-auto">
                         {navItems.map((item) => (
                         <Link href={item.href} key={item.href} className="block group">
                             <Card className={cn(
