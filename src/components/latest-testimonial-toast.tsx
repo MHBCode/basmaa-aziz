@@ -53,8 +53,12 @@ export default function LatestTestimonialToast() {
     )}>
         <Card className="shadow-2xl bg-card/80 backdrop-blur-md border-primary/20">
              <button
-                onClick={() => setIsVisible(false)}
-                className="absolute top-2 right-2 p-1 rounded-full text-muted-foreground hover:bg-muted/50 transition-colors"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setIsVisible(false)
+                }}
+                className="absolute top-2 left-2 p-1 rounded-full text-muted-foreground hover:bg-muted/50 transition-colors"
             >
                 <X className="h-4 w-4" />
                 <span className="sr-only">Close</span>
@@ -67,7 +71,7 @@ export default function LatestTestimonialToast() {
                         </div>
                         <div>
                             <p className="font-bold text-foreground font-headline">أحدث رسالة من الأصدقاء</p>
-                            <p className="text-sm text-muted-foreground mt-1">
+                            <p className="text-sm text-muted-foreground mt-1 pr-4">
                                 <span className='font-semibold text-foreground/90'>{testimonial.name}:</span> {testimonial.message.substring(0, 70)}...
                             </p>
                              <p className="text-xs text-primary mt-2 font-semibold">اضغط لعرض المزيد</p>
@@ -79,4 +83,3 @@ export default function LatestTestimonialToast() {
     </div>
   );
 }
-
