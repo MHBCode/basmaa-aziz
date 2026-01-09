@@ -10,16 +10,9 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-
-type Testimonial = {
-  name: string;
-  message: string;
-  created_at: string;
-};
-
-// The direct URL to your Google Apps Script
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxVNGeSWkTnmoOdtsw6QoNYe9555JeTDO_Be1KJ9C7zfU-62Ya0xwQPzOZyfEjd5w4y/exec';
-const API_KEY = '7fa82a77-29c4-4dba-a831-9ecdee5bebfa'; 
+import { addDoc, collection, query, where, getDocs, serverTimestamp, orderBy } from 'firebase/firestore';
+import { firestore } from '@/lib/firebase';
+import type { Comment as Testimonial } from '@/lib/types';
 
 export default function TestimonialsPage() {
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -27,22 +20,18 @@ export default function TestimonialsPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
 
   const fetchTestimonials = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch(SCRIPT_URL, { cache: 'no-store' });
-      const result = await response.json();
-      
-      if (result.ok && Array.isArray(result.data)) {
-        const sortedData = result.data.sort((a: Testimonial, b: Testimonial) =>
-          new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
-        );
-        setTestimonials(sortedData);
-      } else {
-        throw new Error(result.error || 'Failed to fetch testimonials');
-      }
-    } catch (error: any) {
+      const testimonialsCol = collection(firestore, 'testimonials');
+      const q = query(testimonialsCol, where('status', '==', 'approved'), orderBy('createdAt', 'desc'));
+      const testimonialSnapshot = await getDocs(q);
+      const testimonialList = testimonialSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Testimonial));
+      setTestimonials(testimonialList);
+    } catch (error) {
       console.error("Failed to fetch testimonials:", error);
       toast({
         variant: "destructive",
@@ -61,19 +50,22 @@ export default function TestimonialsPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formRef.current) return;
-
+    if (!name.trim() || !message.trim()) {
+      toast({
+        variant: "destructive",
+        title: "خطأ",
+        description: "الرجاء تعبئة جميع الحقول.",
+      });
+      return;
+    }
     setIsSubmitting(true);
-    
-    const formData = new FormData(formRef.current);
-    formData.append('apiKey', API_KEY);
 
     try {
-      // Direct submission to Google Script using FormData
-      const response = await fetch(SCRIPT_URL, {
-        method: "POST",
-        body: formData,
-        mode: 'no-cors', // Important for this submission method
+      await addDoc(collection(firestore, 'testimonials'), {
+        name,
+        message,
+        status: 'pending',
+        createdAt: serverTimestamp(),
       });
 
       toast({
@@ -81,12 +73,9 @@ export default function TestimonialsPage() {
         description: "شكراً لك على رسالتك. ستظهر بعد المراجعة.",
       });
       
-      formRef.current.reset();
-      
-      // Optimistically refetch after a short delay
-      setTimeout(() => {
-        fetchTestimonials();
-      }, 1500);
+      setName('');
+      setMessage('');
+      formRef.current?.reset();
 
     } catch (error) {
       console.error("Submission error:", error);
@@ -123,8 +112,8 @@ export default function TestimonialsPage() {
           </div>
         ) : testimonials.length > 0 ? (
           <div className="space-y-6">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-card/80">
+            {testimonials.map((testimonial) => (
+              <Card key={testimonial.id} className="bg-card/80">
                 <CardContent className="p-6">
                   <p className="font-bold text-lg text-primary">{testimonial.name}</p>
                   <p className="mt-2 text-foreground/80 whitespace-pre-wrap">{testimonial.message}</p>
@@ -146,6 +135,8 @@ export default function TestimonialsPage() {
                 <Input
                   id="name"
                   name="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   maxLength={80}
                   required
                   className="bg-background"
@@ -156,6 +147,8 @@ export default function TestimonialsPage() {
                 <Textarea
                   id="message"
                   name="message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   maxLength={2000}
                   required
                   rows={5}

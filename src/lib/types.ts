@@ -14,7 +14,7 @@ export type Story = {
 
 export type ColoringPage = {
     id: string;
-    title: string;
+    title:string;
     imageURL: string;
     pdfURL: string;
 };

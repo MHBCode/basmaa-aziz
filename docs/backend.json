@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Story": {
@@ -131,6 +132,37 @@
         "imageURL",
         "purchaseURL"
       ]
+    },
+    "Testimonial": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Testimonial",
+      "type": "object",
+      "description": "Represents a user-submitted testimonial or comment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the testimonial."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the person submitting the testimonial."
+        },
+        "message": {
+          "type": "string",
+          "description": "The content of the testimonial message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the testimonial was submitted."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved"],
+          "description": "The moderation status of the testimonial."
+        }
+      },
+      "required": ["id", "name", "message", "createdAt", "status"]
     }
   },
   "auth": {
@@ -210,6 +242,22 @@
         }
       },
       {
+        "path": "/testimonials/{testimonialId}",
+        "definition": {
+          "entityName": "Testimonial",
+          "schema": {
+            "$ref": "#/backend/entities/Testimonial"
+          },
+          "description": "Stores user-submitted testimonials. Publicly submittable, but only 'approved' testimonials are publicly visible. Admins can manage all testimonials.",
+          "params": [
+            {
+              "name": "testimonialId",
+              "description": "Unique identifier for the testimonial."
+            }
+          ]
+        }
+      },
+      {
         "path": "/roles_admin/{userId}",
         "definition": {
           "entityName": "roles_admin",
@@ -226,6 +274,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support the content management needs of the \"موقع عبد العزيز الجاسم\" application, focusing on stories, coloring pages, and book references. Given the requirement for admin users to be able to add, delete, and edit content, this structure prioritizes clear data segregation and secure content management. It leverages structural segregation to maintain a homogeneous security posture across collections and employs naming conventions to improve debuggability.\n\nThe design incorporates the following:\n\n1.  **Stories:** Stories and their pages are stored in a hierarchical structure to represent the 1:N relationship. This allows efficient querying of story pages for a specific story.\n2.  **Coloring Pages:** Coloring pages are stored in a flat collection, suitable for simple listing and retrieval.\n3.  **Book References:** Book references are stored in a flat collection, appropriate for displaying book information and purchase links.\n4.  **Admin Roles:** A separate collection `roles_admin` is used to manage admin roles. The existence of a document in this collection for a specific user ID grants admin privileges.\n\n**Authorization Independence:** Authorization independence is ensured by relying solely on `request.auth.uid` and the existence check in the `roles_admin` collection. No `get()` calls are required in the rules, enabling atomic operations.\n\n**QAPs Support:**\n\n*   The structure uses structural segregation, ensuring that listing operations can be securely performed on each collection, as each collection has a distinct security posture.\n*   Admin access is controlled via the `roles_admin` collection, ensuring that only authorized users can create, update, or delete content. This pattern is highly scalable and debuggable."
+    "reasoning": "The Firestore structure is designed to support the content management needs of the \"موقع عبد العزيز الجاسم\" application, focusing on stories, coloring pages, and book references. Given the requirement for admin users to be able to add, delete, and edit content, this structure prioritizes clear data segregation and secure content management. It leverages structural segregation to maintain a homogeneous security posture across collections and employs naming conventions to improve debuggability.\n\nThe design incorporates the following:\n\n1.  **Stories:** Stories and their pages are stored in a hierarchical structure to represent the 1:N relationship. This allows efficient querying of story pages for a specific story.\n2.  **Coloring Pages:** Coloring pages are stored in a flat collection, suitable for simple listing and retrieval.\n3.  **Book References:** Book references are stored in a flat collection, appropriate for displaying book information and purchase links.\n4.  **Testimonials:** A `testimonials` collection is added to store user submissions. Public writes are allowed but are set to a 'pending' status by default, enforced by security rules. Public reads are only allowed for testimonials with an 'approved' status. This provides a simple moderation workflow.\n5.  **Admin Roles:** A separate collection `roles_admin` is used to manage admin roles. The existence of a document in this collection for a specific user ID grants admin privileges.\n\n**Authorization Independence:** Authorization independence is ensured by relying solely on `request.auth.uid` and the existence check in the `roles_admin` collection. No `get()` calls are required in the rules, enabling atomic operations.\n\n**QAPs Support:**\n\n*   The structure uses structural segregation, ensuring that listing operations can be securely performed on each collection, as each collection has a distinct security posture.\n*   Admin access is controlled via the `roles_admin` collection, ensuring that only authorized users can create, update, or delete content. This pattern is highly scalable and debuggable."
   }
 }
